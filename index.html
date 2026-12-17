@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -19,7 +19,6 @@
       --danger: #c75c5c;
       --shadow: 0 10px 30px rgba(58, 46, 37, 0.08);
       --radius: 20px;
-      --radius-sm: 12px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
@@ -41,8 +40,8 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding: 16px 24px;
-      background: rgba(255, 250, 243, 0.85);
+      padding: 14px 24px;
+      background: rgba(255, 250, 243, 0.9);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -50,641 +49,270 @@
       z-index: 20;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 36px; height: 36px; border-radius: 12px;
       background: linear-gradient(135deg, #6b8e78, #88ab94);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 18px;
+      display: grid; place-items: center; color: #fff; font-size: 18px;
       box-shadow: 0 4px 12px rgba(107, 142, 120, 0.25);
     }
 
-    .brand h1 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand span { display: block; font-size: 11px; color: var(--text-muted); font-weight: 500; }
 
-    .brand span {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .top-stats {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .top-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .pill {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
     }
 
     .btn-icon {
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.2s ease;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.2s ease;
     }
-
     .btn-icon:hover { background: var(--bg-soft); transform: translateY(-1px); }
 
     main {
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 20px 24px 40px;
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 20px;
-      align-items: start;
+      width: 100%; max-width: 1380px; margin: 0 auto; padding: 20px 24px 40px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start;
     }
 
-    @media (max-width: 1040px) {
+    @media (max-width: 1080px) {
       main { grid-template-columns: 1fr; padding: 14px; }
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
     }
 
-    /* Scene Card */
-    .scene-wrap {
-      position: relative;
-      background: #e6d7c3;
-    }
-
+    /* Scene Card: mantiene proporción exacta sin aplastarse */
+    .scene-wrap { position: relative; background: #e6d7c3; }
     #roomCanvas {
       width: 100%;
-      height: auto;
+      aspect-ratio: 16 / 10;
       display: block;
       cursor: pointer;
     }
 
     .scene-toast {
-      position: absolute;
-      left: 50%;
-      bottom: 16px;
+      position: absolute; left: 50%; bottom: 16px;
       transform: translateX(-50%) translateY(10px);
-      background: rgba(58, 46, 37, 0.92);
-      color: #fffaf3;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.25s ease;
-      max-width: 90%;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      background: rgba(58, 46, 37, 0.92); color: #fffaf3;
+      padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      opacity: 0; pointer-events: none; transition: 0.25s ease;
+      max-width: 90%; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
     }
-
-    .scene-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .scene-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .scene-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      background: var(--bg-card);
-      font-size: 12px;
-      color: var(--text-muted);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border);
+      background: var(--bg-card); font-size: 12px; color: var(--text-muted);
     }
-
-    .scene-quick-btns {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .scene-quick-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .chip-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: 0.2s;
     }
-
     .chip-btn:hover { background: #eadccf; }
     .chip-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Right Panel */
-    .side-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+    .side-stack { display: flex; flex-direction: column; gap: 18px; }
 
     /* Timer Card */
-    .timer-card {
-      padding: 20px;
-      text-align: center;
-    }
+    .timer-card { padding: 20px; text-align: center; }
 
     .active-task-banner {
-      background: var(--bg-soft);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 7px 12px;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      background: var(--bg-soft); border: 1px dashed var(--border);
+      border-radius: 12px; padding: 7px 12px; font-size: 12px; color: var(--text-muted);
+      margin-bottom: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .phase-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      background: rgba(107, 142, 120, 0.14);
-      color: #466853;
-      margin-bottom: 8px;
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+      background: rgba(107, 142, 120, 0.14); color: #466853; margin-bottom: 6px;
     }
-
-    .phase-badge.break {
-      background: rgba(201, 127, 93, 0.15);
-      color: #9e5838;
-    }
+    .phase-badge.break { background: rgba(201, 127, 93, 0.15); color: #9e5838; }
 
     .timer-display {
-      font-size: 62px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      margin: 4px 0 8px;
-      color: var(--text);
+      font-size: 58px; font-weight: 800; letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums; margin: 2px 0 6px; color: var(--text);
     }
 
     .phase-message {
-      min-height: 22px;
-      font-size: 13px;
-      color: var(--accent-warm);
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .presets {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .preset-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .preset-btn.active {
-      background: var(--text);
-      color: #fffaf3;
-      border-color: var(--text);
-    }
-
-    .timer-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 11px 26px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-      box-shadow: 0 6px 14px rgba(107, 142, 120, 0.25);
-    }
-
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-
-    .btn-warm {
-      background: var(--accent-warm);
-      color: #fff;
-      border: none;
-      padding: 11px 22px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-warm:hover { background: var(--accent-warm-hover); }
-
-    .btn-secondary {
-      background: var(--bg-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 11px 18px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-secondary:hover { background: #eadccf; }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      animation: pulse 1.2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
-
-    /* Tabs inside bottom card */
-    .tabs-header {
-      display: flex;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-soft);
-      overflow-x: auto;
-    }
-
-    .tab-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 12px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-      transition: 0.2s;
-    }
-
-    .tab-btn.active {
-      color: var(--text);
-      background: var(--bg-card);
-      border-bottom-color: var(--accent);
-    }
-
-    .tab-body {
-      padding: 16px;
-      display: none;
-      max-height: 440px;
-      overflow-y: auto;
-    }
-
-    .tab-body.active { display: block; }
-
-    /* To-Do Planner */
-    .todo-form {
-      display: grid;
-      grid-template-columns: 82px 1fr auto;
-      gap: 8px;
+      min-height: 22px; font-size: 13px; color: var(--accent-warm); font-weight: 600;
       margin-bottom: 12px;
     }
 
+    .presets {
+      display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: 0.2s;
+    }
+    .preset-btn.active { background: var(--text); color: #fffaf3; border-color: var(--text); }
+
+    .custom-timer-row {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-bottom: 14px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap;
+    }
+    .custom-timer-row input {
+      width: 54px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 8px;
+      text-align: center; font-size: 12px; font-weight: 600; color: var(--text); background: #fff;
+    }
+
+    .timer-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--accent); color: #fff; border: none; padding: 11px 24px;
+      border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer;
+      transition: 0.2s; box-shadow: 0 6px 14px rgba(107, 142, 120, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--bg-soft); color: var(--text); border: 1px solid var(--border);
+      padding: 11px 18px; border-radius: 14px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn-secondary:hover { background: #eadccf; }
+
+    .btn-danger {
+      background: var(--danger); color: #fff; border: none; padding: 12px 24px;
+      border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+    /* Tabs */
+    .tabs-header {
+      display: flex; border-bottom: 1px solid var(--border); background: var(--bg-soft); overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1; border: none; background: transparent; padding: 12px 8px; font-size: 13px;
+      font-weight: 700; color: var(--text-muted); cursor: pointer;
+      border-bottom: 2px solid transparent; white-space: nowrap; transition: 0.2s;
+    }
+    .tab-btn.active { color: var(--text); background: var(--bg-card); border-bottom-color: var(--accent); }
+
+    .tab-body { padding: 16px; display: none; max-height: 460px; overflow-y: auto; }
+    .tab-body.active { display: block; }
+
+    /* Smart To-Do Planner */
+    .todo-form {
+      display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;
+      background: var(--bg-soft); padding: 10px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .todo-times-row {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .todo-input-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 8px;
+    }
     .todo-form input {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 13px;
-      font-family: inherit;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 9px; padding: 7px 9px; font-size: 13px; font-family: inherit; width: 100%;
+    }
+    .todo-hint {
+      font-size: 11px; color: #466853; font-weight: 600;
     }
 
-    .todo-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .todo-list { display: flex; flex-direction: column; gap: 8px; }
     .todo-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 10px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 13px;
+      display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px;
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; font-size: 13px;
     }
-
-    .todo-item.done .todo-text {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    .todo-item.is-active {
-      border-color: var(--accent);
-      background: rgba(107, 142, 120, 0.1);
-    }
-
+    .todo-item.done .todo-text { text-decoration: line-through; color: var(--text-muted); }
+    .todo-item.is-active { border-color: var(--accent); background: rgba(107, 142, 120, 0.1); }
+    .todo-main { flex: 1; cursor: pointer; }
+    .todo-meta-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
     .todo-time {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-warm);
-      background: #fff;
-      padding: 2px 7px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
+      font-size: 11px; font-weight: 700; color: var(--accent-warm);
+      background: #fff; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border);
     }
-
-    .todo-text { flex: 1; cursor: pointer; }
-
+    .todo-blocks-pill {
+      font-size: 11px; font-weight: 700; color: #466853;
+      background: rgba(107, 142, 120, 0.14); padding: 1px 7px; border-radius: 999px;
+    }
     .todo-del {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 14px;
-      padding: 2px 5px;
+      border: none; background: transparent; color: var(--text-muted); cursor: pointer;
+      font-size: 14px; padding: 2px 5px;
     }
-
     .todo-del:hover { color: var(--danger); }
 
-    /* Audio Controls */
-    .audio-group {
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    /* Audio */
+    .audio-group { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
     .audio-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-
-    .audio-group h3 {
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .form-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
-    .form-row label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
+    .audio-group h3 { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .form-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .form-row label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
     select {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-family: inherit;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 10px; border-radius: 10px; font-size: 13px; font-family: inherit;
     }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-
-    .track-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .track-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
     .track-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      padding: 7px 10px;
-      border-radius: 10px;
-      font-size: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg-soft); border: 1px solid var(--border); padding: 7px 10px;
+      border-radius: 10px; font-size: 12px;
     }
+    .track-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 
-    .track-name {
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-weight: 600;
-    }
-
-    /* Ambient Sliders */
+    /* Ambient */
     .ambient-row {
-      display: grid;
-      grid-template-columns: 118px 1fr 38px;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 13px;
+      display: grid; grid-template-columns: 120px 1fr 38px;
+      align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px;
     }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    /* Unlockables Grid */
+    /* Unlockables */
     .section-subtitle {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin: 12px 0 8px;
+      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.04em; margin: 12px 0 8px;
     }
-
     .section-subtitle:first-child { margin-top: 0; }
-
-    .unlock-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
+    .unlock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .unlock-item {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      border-radius: 12px;
-      padding: 9px 10px;
-      font-size: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      cursor: pointer;
-      transition: 0.2s;
+      border: 1px solid var(--border); background: var(--bg-soft); border-radius: 12px;
+      padding: 9px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 4px;
+      cursor: pointer; transition: 0.2s;
     }
-
-    .unlock-item.locked {
-      opacity: 0.55;
-      cursor: not-allowed;
-      filter: grayscale(0.5);
-    }
-
-    .unlock-item.equipped {
-      border-color: var(--accent);
-      background: rgba(107, 142, 120, 0.14);
-    }
-
-    .unlock-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-    }
-
-    .unlock-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .unlock-item.locked { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.5); }
+    .unlock-item.equipped { border-color: var(--accent); background: rgba(107, 142, 120, 0.14); }
+    .unlock-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .unlock-meta { font-size: 11px; color: var(--text-muted); }
 
     /* Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .progress-bar-wrap {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      height: 12px;
-      overflow: hidden;
-      margin: 8px 0 6px;
-    }
-
-    .progress-bar-fill {
-      background: linear-gradient(90deg, var(--accent), #8fb39c);
-      height: 100%;
-      width: 0%;
-      transition: width 0.4s ease;
-    }
-
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    .stat-num { font-size: 24px; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .progress-bar-wrap { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; height: 12px; overflow: hidden; margin: 8px 0 6px; }
+    .progress-bar-fill { background: linear-gradient(90deg, var(--accent), #8fb39c); height: 100%; width: 0%; transition: width 0.4s ease; }
     .muted { color: var(--text-muted); font-size: 12px; }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(42, 33, 26, 0.45);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(42, 33, 26, 0.45); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
     }
-
     .modal-backdrop.open { display: flex; }
-
     .modal-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      max-width: 420px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 24px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
     }
-
     .modal-card h2 { margin: 8px 0; font-size: 22px; }
     .modal-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 18px; }
   </style>
@@ -701,20 +329,19 @@
     </div>
 
     <div class="top-stats">
-      <div class="pill" title="Bloques completados">🍅 <span id="headerBlocks">0</span> bloques</div>
-      <div class="pill" title="Tiempo enfocado">⏱ <span id="headerMinutes">0</span> min</div>
-      <div class="pill" title="Objetos desbloqueados">✨ <span id="headerUnlocks">0</span>/<span id="headerTotalUnlocks">30</span></div>
+      <div class="pill">🍅 <span id="headerBlocks">0</span> bloques</div>
+      <div class="pill">⏱ <span id="headerMinutes">0</span> min</div>
+      <div class="pill">✨ <span id="headerUnlocks">0</span>/<span id="headerTotalUnlocks">30</span></div>
       <button class="btn-icon" id="soundToggleBtn" onclick="toggleGlobalMute()">🔊 Sonido</button>
     </div>
   </header>
 
   <main>
-    <!-- Left: Cozy Illustrated Room -->
     <section class="card scene-wrap">
-      <canvas id="roomCanvas" width="900" height="540"></canvas>
+      <canvas id="roomCanvas" width="960" height="600"></canvas>
       <div id="sceneToast" class="scene-toast"></div>
       <div class="scene-toolbar">
-        <span>Haz clic en la taza, el cuaderno, el portátil, el tocadiscos o la ventana</span>
+        <span>Haz clic en la taza, el portátil, el cuaderno, el tocadiscos o la ventana</span>
         <div class="scene-quick-btns">
           <button class="chip-btn" onclick="openTab('decor')">✨ Decorar</button>
           <button class="chip-btn" onclick="openTab('audio')">🎵 Música</button>
@@ -723,9 +350,7 @@
       </div>
     </section>
 
-    <!-- Right: Timer + Multipurpose Tabs -->
     <aside class="side-stack">
-      <!-- Timer -->
       <section class="card timer-card">
         <div class="active-task-banner" id="activeTaskBanner">Sin tarea fijada — elige una en tu planificador</div>
         <div class="phase-badge" id="phaseBadge">Enfoque</div>
@@ -739,7 +364,15 @@
           <button class="preset-btn" data-work="15" data-break="3" onclick="selectPreset(15, 3, this)">15 / 3</button>
         </div>
 
-        <div class="timer-actions" id="timerActions">
+        <div class="custom-timer-row">
+          <span>Personalizado:</span>
+          <input type="number" id="customWork" min="1" max="180" value="25" /> min
+          <span>/</span>
+          <input type="number" id="customBreak" min="1" max="60" value="5" /> min
+          <button class="chip-btn" onclick="applyCustomTimer()">Aplicar</button>
+        </div>
+
+        <div class="timer-actions">
           <button class="btn-primary" id="startPauseBtn" onclick="toggleTimer()">▶ Iniciar</button>
           <button class="btn-secondary" onclick="resetTimer()">↺ Reiniciar</button>
         </div>
@@ -749,7 +382,6 @@
         </div>
       </section>
 
-      <!-- Tabs Card -->
       <section class="card">
         <div class="tabs-header">
           <button class="tab-btn active" data-tab="todo" onclick="openTab('todo')">🗓 Plan</button>
@@ -759,33 +391,38 @@
           <button class="tab-btn" data-tab="stats" onclick="openTab('stats')">📊 Stats</button>
         </div>
 
-        <!-- TAB: Mini To-Do por horas -->
+        <!-- TAB: Planificador por horas y bloques -->
         <div class="tab-body active" id="tab-todo">
           <form class="todo-form" onsubmit="addTodo(event)">
-            <input type="time" id="todoTime" value="10:00" />
-            <input type="text" id="todoText" placeholder="Ej: Repasar tema 3..." required maxlength="80" />
-            <button type="submit" class="chip-btn active">+</button>
+            <div class="todo-times-row">
+              <input type="time" id="todoStart" value="10:00" oninput="updateTodoPreview()" />
+              <span>hasta</span>
+              <input type="time" id="todoEnd" value="12:00" oninput="updateTodoPreview()" />
+            </div>
+            <div class="todo-input-row">
+              <input type="text" id="todoText" placeholder="Ej: Esquema tema 3..." required maxlength="80" />
+              <button type="submit" class="chip-btn active">+ Añadir</button>
+            </div>
+            <div class="todo-hint" id="todoPreviewHint">Tramo de 120 min → 4 bloques con tu temporizador 25/5</div>
           </form>
-          <div class="muted" style="margin-bottom: 10px;">Pulsa el texto de una tarea para fijarla en el reloj.</div>
+          <div class="muted" style="margin-bottom: 10px;">Pulsa una tarea para fijarla arriba del reloj.</div>
           <div class="todo-list" id="todoList"></div>
         </div>
 
-        <!-- TAB: Decoración y paisajes -->
+        <!-- TAB: Decoración -->
         <div class="tab-body" id="tab-decor">
           <div class="section-subtitle">Paisajes de la ventana</div>
           <div class="unlock-grid" id="landscapeGrid"></div>
-
           <div class="section-subtitle">Iluminación y ambiente</div>
           <div class="unlock-grid" id="lightingGrid"></div>
-
-          <div class="section-subtitle">Decoración de la habitación (+20 objetos)</div>
+          <div class="section-subtitle">Decoración de la habitación</div>
           <div class="unlock-grid" id="decorGrid"></div>
         </div>
 
-        <!-- TAB: Piano + Canciones propias -->
+        <!-- TAB: Alarmas musicales -->
         <div class="tab-body" id="tab-audio">
           <div class="audio-group">
-            <h3>Alarmas de piano y canciones</h3>
+            <h3>Piezas de piano con acordes + tus canciones</h3>
             <div class="form-row">
               <label for="workAlarmSelect">Alarma al terminar estudio</label>
               <select id="workAlarmSelect"></select>
@@ -803,8 +440,8 @@
           </div>
 
           <div class="audio-group">
-            <h3>Tu biblioteca de audio (privada en tu navegador)</h3>
-            <div class="muted" style="margin-bottom:8px;">Sube archivos MP3, M4A, WAV u OGG. Se guardan localmente con IndexedDB para usarlos como alarma sin perderlos al recargar.</div>
+            <h3>Tu biblioteca privada (IndexedDB)</h3>
+            <div class="muted" style="margin-bottom:8px;">Sube archivos MP3, M4A, WAV u OGG. Se guardan localmente en tu navegador.</div>
             <input type="file" id="audioUploadInput" accept="audio/*" style="display:none" onchange="handleAudioUpload(event)" />
             <button class="chip-btn active" onclick="document.getElementById('audioUploadInput').click()">+ Añadir canción propia</button>
             <div class="track-list" id="customTrackList"></div>
@@ -813,7 +450,7 @@
 
         <!-- TAB: Sonidos ambientales -->
         <div class="tab-body" id="tab-ambient">
-          <div class="muted" style="margin-bottom: 12px;">Combina sonidos suaves generados en tiempo real para concentrarte.</div>
+          <div class="muted" style="margin-bottom: 12px;">Combina sonidos generados en tiempo real. La chimenea incluye chasquidos reales de leña.</div>
           <div class="ambient-row">
             <span>🌧 Lluvia suave</span>
             <input type="range" min="0" max="100" value="0" id="ambRain" oninput="setAmbientVolume('rain', this.value)" />
@@ -839,32 +476,16 @@
           </div>
         </div>
 
-        <!-- TAB: Estadísticas -->
+        <!-- TAB: Stats -->
         <div class="tab-body" id="tab-stats">
           <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-num" id="statBlocks">0</div>
-              <div class="stat-label">Bloques totales</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statMinutes">0</div>
-              <div class="stat-label">Minutos enfocados</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statTasks">0</div>
-              <div class="stat-label">Tareas hechas</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statUnlocks">0</div>
-              <div class="stat-label">Desbloqueos</div>
-            </div>
+            <div class="stat-box"><div class="stat-num" id="statBlocks">0</div><div class="stat-label">Bloques totales</div></div>
+            <div class="stat-box"><div class="stat-num" id="statMinutes">0</div><div class="stat-label">Minutos enfocados</div></div>
+            <div class="stat-box"><div class="stat-num" id="statTasks">0</div><div class="stat-label">Tareas hechas</div></div>
+            <div class="stat-box"><div class="stat-num" id="statUnlocks">0</div><div class="stat-label">Desbloqueos</div></div>
           </div>
-
           <div class="muted" id="nextUnlockText">Próximo desbloqueo en 1 bloque</div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-fill" id="nextUnlockBar"></div>
-          </div>
-
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="nextUnlockBar"></div></div>
           <div class="btn-row" style="margin-top: 16px;">
             <button class="chip-btn" onclick="resetProgress()">Reiniciar progreso guardado</button>
           </div>
@@ -873,7 +494,6 @@
     </aside>
   </main>
 
-  <!-- Unlock Celebration Modal -->
   <div class="modal-backdrop" id="unlockModal">
     <div class="modal-card">
       <div style="font-size: 46px;" id="unlockEmoji">🎉</div>
@@ -884,9 +504,7 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. CATALOGO DE DESBLOQUEABLES (+30 hitos entre paisajes, luz y decoración)
-    // =========================================================================
+    // 1. DESBLOQUEABLES
     const LANDSCAPES = [
       { id: 'sky', name: 'Cielo despejado', icon: '🌤️', req: 0 },
       { id: 'meadow', name: 'Pradera al atardecer', icon: '🌾', req: 3 },
@@ -896,7 +514,6 @@
       { id: 'city', name: 'Ciudad nocturna', icon: '🌃', req: 40 },
       { id: 'aurora', name: 'Aurora boreal', icon: '🌌', req: 60 },
     ];
-
     const LIGHTINGS = [
       { id: 'day', name: 'Mañana cálida', icon: '☀️', req: 0 },
       { id: 'sunset', name: 'Atardecer melocotón', icon: '🌇', req: 5 },
@@ -904,7 +521,6 @@
       { id: 'night', name: 'Noche de estudio', icon: '🌙', req: 20 },
       { id: 'cozy', name: 'Luz de chimenea', icon: '🕯️', req: 35 },
     ];
-
     const DECOR_ITEMS = [
       { id: 'sprout', name: 'Brote terracota', icon: '🌱', req: 1 },
       { id: 'candle', name: 'Vela aromática', icon: '🕯️', req: 2 },
@@ -925,22 +541,103 @@
       { id: 'terrarium', name: 'Terrario cristal', icon: '🔮', req: 50 },
       { id: 'trophy', name: 'Copa dorada', icon: '🏆', req: 75 },
     ];
-
     const ALL_UNLOCKS = [
       ...LANDSCAPES.filter(x => x.req > 0).map(x => ({ ...x, type: 'paisaje' })),
       ...LIGHTINGS.filter(x => x.req > 0).map(x => ({ ...x, type: 'iluminación' })),
       ...DECOR_ITEMS.map(x => ({ ...x, type: 'decoración' })),
     ].sort((a, b) => a.req - b.req);
 
-    // =========================================================================
-    // 2. MELODÍAS DE PIANO INTEGRADAS
-    // =========================================================================
+    // 2. COMPOSICIONES DE PIANO LARGAS (acordes + melodía, ~9-11s por vuelta)
     const PIANO_MELODIES = [
-      { id: 'piano_dawn', name: '🎹 Amanecer en Do', notes: [[261.63, 0, 0.7], [329.63, 0.45, 0.7], [392.00, 0.9, 0.8], [523.25, 1.35, 1.2], [493.88, 2.0, 0.7], [392.00, 2.45, 0.8], [329.63, 2.9, 1.3]] },
-      { id: 'piano_rain', name: '🎹 Lluvia sobre teclas', notes: [[293.66, 0, 0.65], [349.23, 0.4, 0.65], [440.00, 0.8, 0.7], [523.25, 1.2, 1.0], [440.00, 1.8, 0.65], [392.00, 2.2, 0.65], [349.23, 2.6, 1.2], [293.66, 3.2, 1.3]] },
-      { id: 'piano_waltz', name: '🎹 Vals de cristal', notes: [[392.00, 0, 0.55], [493.88, 0.35, 0.55], [587.33, 0.7, 0.6], [659.25, 1.05, 1.0], [587.33, 1.65, 0.55], [493.88, 2.0, 0.55], [440.00, 2.35, 0.7], [392.00, 2.8, 1.3]] },
-      { id: 'piano_lofi', name: '🎹 Acordes Lo-Fi', notes: [[220.00, 0, 1.3], [261.63, 0.08, 1.3], [329.63, 0.16, 1.3], [392.00, 0.24, 1.3], [196.00, 1.4, 1.4], [246.94, 1.48, 1.4], [293.66, 1.56, 1.4], [349.23, 1.64, 1.4]] },
-      { id: 'piano_chimes', name: '🎹 Campanillas suaves', notes: [[523.25, 0, 0.9], [659.25, 0.35, 0.9], [783.99, 0.7, 1.0], [1046.5, 1.1, 1.5], [783.99, 1.85, 0.9], [659.25, 2.2, 1.3]] },
+      {
+        id: 'piano_dawn',
+        name: '🎹 Amanecer en Do (Larga)',
+        durationMs: 10200,
+        chords: [
+          [130.81, 0.0, 2.4], [196.00, 0.0, 2.4], [246.94, 0.0, 2.4],
+          [110.00, 2.5, 2.4], [164.81, 2.5, 2.4], [220.00, 2.5, 2.4],
+          [174.61, 5.0, 2.4], [220.00, 5.0, 2.4], [261.63, 5.0, 2.4],
+          [196.00, 7.5, 2.5], [246.94, 7.5, 2.5], [293.66, 7.5, 2.5],
+        ],
+        notes: [
+          [523.25, 0.0, 0.9], [493.88, 0.6, 0.6], [392.00, 1.1, 1.1], [329.63, 1.8, 0.7],
+          [440.00, 2.5, 0.8], [523.25, 3.1, 0.7], [493.88, 3.7, 0.7], [392.00, 4.3, 0.8],
+          [349.23, 5.0, 0.9], [440.00, 5.6, 0.7], [523.25, 6.2, 0.9], [440.00, 6.9, 0.6],
+          [392.00, 7.5, 0.9], [493.88, 8.1, 0.7], [587.33, 8.7, 0.8], [523.25, 9.2, 1.2],
+        ],
+      },
+      {
+        id: 'piano_rain',
+        name: '🎹 Lluvia sobre teclas (Larga)',
+        durationMs: 10000,
+        chords: [
+          [146.83, 0.0, 2.4], [220.00, 0.0, 2.4], [261.63, 0.0, 2.4],
+          [116.54, 2.5, 2.4], [174.61, 2.5, 2.4], [220.00, 2.5, 2.4],
+          [174.61, 5.0, 2.4], [220.00, 5.0, 2.4], [261.63, 5.0, 2.4],
+          [130.81, 7.5, 2.5], [196.00, 7.5, 2.5], [246.94, 7.5, 2.5],
+        ],
+        notes: [
+          [440.00, 0.2, 0.7], [523.25, 0.7, 0.7], [587.33, 1.2, 0.9], [523.25, 1.9, 0.6],
+          [440.00, 2.6, 0.7], [392.00, 3.1, 0.7], [349.23, 3.6, 1.0], [392.00, 4.4, 0.6],
+          [440.00, 5.1, 0.7], [523.25, 5.6, 0.7], [659.25, 6.1, 1.0], [587.33, 6.9, 0.6],
+          [523.25, 7.6, 0.8], [493.88, 8.2, 0.7], [392.00, 8.8, 1.2],
+        ],
+      },
+      {
+        id: 'piano_waltz',
+        name: '🎹 Vals de cristal (Larga)',
+        durationMs: 9600,
+        chords: [
+          [196.00, 0.0, 0.7], [246.94, 0.4, 0.4], [293.66, 0.8, 0.4],
+          [164.81, 1.2, 0.7], [196.00, 1.6, 0.4], [246.94, 2.0, 0.4],
+          [130.81, 2.4, 0.7], [196.00, 2.8, 0.4], [246.94, 3.2, 0.4],
+          [146.83, 3.6, 0.7], [220.00, 4.0, 0.4], [261.63, 4.4, 0.4],
+          [196.00, 4.8, 0.7], [246.94, 5.2, 0.4], [293.66, 5.6, 0.4],
+          [164.81, 6.0, 0.7], [196.00, 6.4, 0.4], [246.94, 6.8, 0.4],
+          [130.81, 7.2, 0.7], [196.00, 7.6, 0.4], [246.94, 8.0, 0.4],
+          [196.00, 8.4, 1.2], [246.94, 8.4, 1.2], [293.66, 8.4, 1.2],
+        ],
+        notes: [
+          [587.33, 0.0, 0.7], [659.25, 0.8, 0.4], [783.99, 1.2, 0.9], [659.25, 2.0, 0.4],
+          [587.33, 2.4, 0.7], [493.88, 3.2, 0.4], [440.00, 3.6, 0.9], [493.88, 4.4, 0.4],
+          [587.33, 4.8, 0.7], [783.99, 5.6, 0.4], [880.00, 6.0, 0.8], [783.99, 6.8, 0.4],
+          [659.25, 7.2, 0.7], [587.33, 8.0, 0.4], [493.88, 8.4, 1.3],
+        ],
+      },
+      {
+        id: 'piano_lofi',
+        name: '🎹 Nocturno Lo-Fi (Larga)',
+        durationMs: 10000,
+        chords: [
+          [110.00, 0.0, 2.4], [164.81, 0.08, 2.3], [196.00, 0.16, 2.2], [246.94, 0.24, 2.1],
+          [130.81, 2.5, 2.4], [196.00, 2.58, 2.3], [220.00, 2.66, 2.2], [261.63, 2.74, 2.1],
+          [146.83, 5.0, 2.4], [220.00, 5.08, 2.3], [261.63, 5.16, 2.2], [329.63, 5.24, 2.1],
+          [123.47, 7.5, 2.4], [196.00, 7.58, 2.3], [246.94, 7.66, 2.2], [293.66, 7.74, 2.1],
+        ],
+        notes: [
+          [493.88, 0.7, 0.9], [440.00, 1.5, 0.9],
+          [523.25, 3.2, 0.9], [392.00, 4.0, 0.9],
+          [440.00, 5.7, 0.9], [523.25, 6.4, 0.9],
+          [493.88, 8.1, 1.0], [392.00, 8.9, 1.1],
+        ],
+      },
+      {
+        id: 'piano_chimes',
+        name: '🎹 Brisa y campanillas (Larga)',
+        durationMs: 9200,
+        chords: [
+          [261.63, 0.0, 2.1], [329.63, 0.0, 2.1], [392.00, 0.0, 2.1],
+          [220.00, 2.2, 2.1], [261.63, 2.2, 2.1], [329.63, 2.2, 2.1],
+          [174.61, 4.4, 2.1], [261.63, 4.4, 2.1], [329.63, 4.4, 2.1],
+          [196.00, 6.6, 2.4], [293.66, 6.6, 2.4], [392.00, 6.6, 2.4],
+        ],
+        notes: [
+          [659.25, 0.3, 0.8], [783.99, 0.8, 0.8], [1046.5, 1.3, 1.1],
+          [783.99, 2.5, 0.8], [659.25, 3.0, 0.8], [523.25, 3.5, 1.1],
+          [659.25, 4.7, 0.8], [783.99, 5.2, 0.8], [880.00, 5.7, 1.1],
+          [783.99, 6.9, 0.9], [659.25, 7.6, 0.9], [523.25, 8.2, 1.2],
+        ],
+      },
     ];
 
     const STUDY_TIPS = [
@@ -951,37 +648,24 @@
       'Bebe un sorbo de agua y estira hombros al empezar el descanso.',
       'Deja el escritorio despejado: menos ruido visual, más enfoque mental.',
     ];
+    const WORK_MESSAGES = ['¡Ánimo! Un paso a la vez.', 'Modo enfoque activado.', 'Cada minuto suma para tu meta.', 'Tú puedes con este bloque.'];
+    const BREAK_MESSAGES = ['¡Bien hecho! Estira y respira.', 'Toca descansar la vista un poco.', 'Hidrátate y recarga energía.', 'Buen trabajo, disfruta tu pausa.'];
 
-    const WORK_MESSAGES = [
-      '¡Ánimo! Un paso a la vez.',
-      'Modo enfoque activado.',
-      'Cada minuto suma para tu meta.',
-      'Tú puedes con este bloque.',
-    ];
-
-    const BREAK_MESSAGES = [
-      '¡Bien hecho! Estira y respira.',
-      'Toca descansar la vista un poco.',
-      'Hidrátate y recarga energía.',
-      'Buen trabajo, disfruta tu pausa.',
-    ];
-
-    // =========================================================================
-    // 3. ESTADO Y PERSISTENCIA (localStorage)
-    // =========================================================================
-    const STORAGE_KEY = 'nookroom_state_v1';
+    // 3. ESTADO
+    const STORAGE_KEY = 'nookroom_state_v2';
     const defaultState = {
       blocks: 0,
       minutes: 0,
       tasksDone: 0,
+      workMins: 25,
+      breakMins: 5,
       workAlarm: 'piano_dawn',
       breakAlarm: 'piano_chimes',
       landscape: 'sky',
       lighting: 'day',
-      decor: [], // ids activos
+      decor: [],
       todos: [
-        { id: 1, time: '10:00', text: 'Planificar sesión de estudio', done: false },
-        { id: 2, time: '10:30', text: 'Primer bloque de enfoque profundo', done: false },
+        { id: 1, start: '10:00', end: '12:00', text: 'Sesión de enfoque profundo', done: false },
       ],
       activeTodoId: null,
       muted: false,
@@ -993,24 +677,18 @@
     let state = loadState();
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nookroom_state_v1');
         if (!raw) return { ...defaultState };
         return { ...defaultState, ...JSON.parse(raw) };
       } catch {
         return { ...defaultState };
       }
     }
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
-    // =========================================================================
-    // 4. INDEXEDDB PARA CANCIONES PROPIAS
-    // =========================================================================
-    const DB_NAME = 'NookroomAudioDB';
-    const STORE_NAME = 'tracks';
-    let audioDb = null;
-    let customTracks = []; // { id, name, blob }
+    // 4. INDEXEDDB AUDIO
+    const DB_NAME = 'NookroomAudioDB', STORE_NAME = 'tracks';
+    let audioDb = null, customTracks = [];
     const trackUrls = new Map();
 
     function initAudioDB() {
@@ -1019,14 +697,9 @@
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-          }
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: 'id' });
         };
-        req.onsuccess = (e) => {
-          audioDb = e.target.result;
-          loadCustomTracks().then(resolve);
-        };
+        req.onsuccess = (e) => { audioDb = e.target.result; loadCustomTracks().then(resolve); };
         req.onerror = () => resolve();
       });
     }
@@ -1036,11 +709,7 @@
         if (!audioDb) return resolve();
         const tx = audioDb.transaction(STORE_NAME, 'readonly');
         const req = tx.objectStore(STORE_NAME).getAll();
-        req.onsuccess = () => {
-          customTracks = req.result || [];
-          renderCustomTracksAndSelects();
-          resolve();
-        };
+        req.onsuccess = () => { customTracks = req.result || []; renderCustomTracksAndSelects(); resolve(); };
         req.onerror = () => resolve();
       });
     }
@@ -1048,11 +717,7 @@
     function handleAudioUpload(e) {
       const file = e.target.files?.[0];
       if (!file || !audioDb) return;
-      const track = {
-        id: 'custom_' + Date.now(),
-        name: file.name.replace(/\.[^/.]+$/, ''),
-        blob: file,
-      };
+      const track = { id: 'custom_' + Date.now(), name: file.name.replace(/\.[^/.]+$/, ''), blob: file };
       const tx = audioDb.transaction(STORE_NAME, 'readwrite');
       tx.objectStore(STORE_NAME).put(track);
       tx.oncomplete = () => {
@@ -1068,10 +733,7 @@
       const tx = audioDb.transaction(STORE_NAME, 'readwrite');
       tx.objectStore(STORE_NAME).delete(id);
       tx.oncomplete = () => {
-        if (trackUrls.has(id)) {
-          URL.revokeObjectURL(trackUrls.get(id));
-          trackUrls.delete(id);
-        }
+        if (trackUrls.has(id)) { URL.revokeObjectURL(trackUrls.get(id)); trackUrls.delete(id); }
         customTracks = customTracks.filter(t => t.id !== id);
         if (state.workAlarm === id) state.workAlarm = 'piano_dawn';
         if (state.breakAlarm === id) state.breakAlarm = 'piano_chimes';
@@ -1093,7 +755,7 @@
       const workSel = document.getElementById('workAlarmSelect');
       const breakSel = document.getElementById('breakAlarmSelect');
       const optsHtml = [
-        '<optgroup label="Piano suave (integrado)">',
+        '<optgroup label="Piano con acordes (integrado)">',
         ...PIANO_MELODIES.map(m => `<option value="${m.id}">${m.name}</option>`),
         '</optgroup>',
         customTracks.length
@@ -1121,24 +783,15 @@
       `).join('');
     }
 
-    // =========================================================================
-    // 5. MOTOR DE AUDIO (Piano Web Audio API + MP3 + Sonidos Ambientales)
-    // =========================================================================
-    let audioCtx = null;
-    let activeAudioEl = null;
-    let alarmLoopTimer = null;
-    let vinylSpinning = false;
-
+    // 5. MOTOR DE AUDIO (Piano polifónico + MP3 + Ambiente con chimenea real)
+    let audioCtx = null, activeAudioEl = null, alarmLoopTimer = null, vinylSpinning = false;
     function getAudioCtx() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AC();
-      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
     }
 
-    function playPianoNote(freq, startOffset, dur, gainPeak = 0.16) {
+    function playPianoNote(freq, startOffset, dur, gainPeak = 0.14) {
       if (state.muted) return;
       const ctx = getAudioCtx();
       const now = ctx.currentTime + startOffset;
@@ -1147,45 +800,35 @@
       const osc2 = ctx.createOscillator();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
+      const overtone = ctx.createGain();
 
       osc1.type = 'triangle';
       osc1.frequency.setValueAtTime(freq, now);
       osc2.type = 'sine';
       osc2.frequency.setValueAtTime(freq * 2, now);
+      overtone.gain.setValueAtTime(0.18, now);
 
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1800, now);
-      filter.frequency.exponentialRampToValueAtTime(520, now + dur);
+      filter.frequency.setValueAtTime(2100, now);
+      filter.frequency.exponentialRampToValueAtTime(480, now + dur);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(gainPeak, now + 0.025);
+      gain.gain.linearRampToValueAtTime(gainPeak, now + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
-      const overtoneGain = ctx.createGain();
-      overtoneGain.gain.setValueAtTime(0.22, now);
-
       osc1.connect(filter);
-      osc2.connect(overtoneGain);
-      overtoneGain.connect(filter);
+      osc2.connect(overtone);
+      overtone.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
 
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + dur + 0.05);
-      osc2.stop(now + dur + 0.05);
+      osc1.start(now); osc2.start(now);
+      osc1.stop(now + dur + 0.06); osc2.stop(now + dur + 0.06);
     }
 
     function stopAllAudio() {
-      if (alarmLoopTimer) {
-        clearInterval(alarmLoopTimer);
-        alarmLoopTimer = null;
-      }
-      if (activeAudioEl) {
-        activeAudioEl.pause();
-        activeAudioEl.currentTime = 0;
-        activeAudioEl = null;
-      }
+      if (alarmLoopTimer) { clearInterval(alarmLoopTimer); alarmLoopTimer = null; }
+      if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl.currentTime = 0; activeAudioEl = null; }
       vinylSpinning = false;
     }
 
@@ -1208,13 +851,14 @@
       const melody = PIANO_MELODIES.find(m => m.id === id) || PIANO_MELODIES[0];
       const runOnce = () => {
         if (state.muted) return;
-        melody.notes.forEach(([f, o, d]) => playPianoNote(f, o, d));
+        melody.chords.forEach(([f, o, d]) => playPianoNote(f, o, d, 0.065));
+        melody.notes.forEach(([f, o, d]) => playPianoNote(f, o, d, 0.14));
       };
       runOnce();
       if (loop) {
-        alarmLoopTimer = setInterval(runOnce, 4500);
+        alarmLoopTimer = setInterval(runOnce, melody.durationMs);
       } else {
-        setTimeout(() => { if (!alarmLoopTimer && !activeAudioEl) vinylSpinning = false; }, 3800);
+        setTimeout(() => { if (!alarmLoopTimer && !activeAudioEl) vinylSpinning = false; }, melody.durationMs);
       }
     }
 
@@ -1242,13 +886,13 @@
       saveState();
     }
 
-    // Sonidos ambientales sintetizados
+    // AMBIENTE: Chimenea con chasquidos reales + ruido marrón distinto
     const ambientNodes = { rain: null, fire: null, brown: null, wind: null };
     const ambientVols = { rain: 0, fire: 0, brown: 0, wind: 0 };
 
     function createNoiseBuffer(type) {
       const ctx = getAudioCtx();
-      const bufferSize = ctx.sampleRate * 3;
+      const bufferSize = ctx.sampleRate * 4;
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const data = buffer.getChannelData(0);
       let lastOut = 0;
@@ -1258,8 +902,16 @@
           data[i] = (lastOut + 0.02 * white) / 1.02;
           lastOut = data[i];
           data[i] *= 3.2;
+        } else if (type === 'fire') {
+          // Base cálida suave + chasquidos cortos aleatorios de leña
+          const rumble = (lastOut + 0.04 * white) / 1.04;
+          lastOut = rumble;
+          let crackle = 0;
+          if (Math.random() < 0.0018) crackle = (Math.random() * 2 - 1) * 1.9;
+          else if (Math.random() < 0.008) crackle = (Math.random() * 2 - 1) * 0.55;
+          data[i] = rumble * 1.4 + crackle;
         } else {
-          data[i] = white * 0.5;
+          data[i] = white * 0.45;
         }
       }
       return buffer;
@@ -1269,21 +921,18 @@
       if (ambientNodes[key]) return ambientNodes[key];
       const ctx = getAudioCtx();
       const src = ctx.createBufferSource();
-      src.buffer = createNoiseBuffer(key === 'brown' || key === 'wind' || key === 'fire' ? 'brown' : 'white');
+      src.buffer = createNoiseBuffer(key === 'fire' ? 'fire' : (key === 'brown' || key === 'wind' ? 'brown' : 'white'));
       src.loop = true;
 
       const filter = ctx.createBiquadFilter();
-      if (key === 'rain') { filter.type = 'bandpass'; filter.frequency.value = 1100; filter.Q.value = 0.6; }
-      if (key === 'fire') { filter.type = 'lowpass'; filter.frequency.value = 420; }
-      if (key === 'brown') { filter.type = 'lowpass'; filter.frequency.value = 260; }
-      if (key === 'wind') { filter.type = 'bandpass'; filter.frequency.value = 340; filter.Q.value = 1.4; }
+      if (key === 'rain') { filter.type = 'bandpass'; filter.frequency.value = 1150; filter.Q.value = 0.55; }
+      if (key === 'fire') { filter.type = 'bandpass'; filter.frequency.value = 950; filter.Q.value = 0.45; }
+      if (key === 'brown') { filter.type = 'lowpass'; filter.frequency.value = 190; }
+      if (key === 'wind') { filter.type = 'bandpass'; filter.frequency.value = 340; filter.Q.value = 1.6; }
 
       const gain = ctx.createGain();
       gain.gain.value = 0;
-
-      src.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
+      src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
       src.start();
       ambientNodes[key] = { src, filter, gain };
       return ambientNodes[key];
@@ -1302,7 +951,8 @@
       const now = audioCtx ? audioCtx.currentTime : 0;
       Object.keys(ambientNodes).forEach(k => {
         if (!ambientNodes[k]) return;
-        const target = state.muted ? 0 : ambientVols[k] * 0.25;
+        const mult = k === 'fire' ? 0.42 : 0.25;
+        const target = state.muted ? 0 : ambientVols[k] * mult;
         ambientNodes[k].gain.gain.setTargetAtTime(target, now, 0.15);
       });
     }
@@ -1317,49 +967,44 @@
       updateAmbientGains();
     }
 
-    // =========================================================================
-    // 6. TEMPORIZADOR CON WEB WORKER (anti-suspension en segundo plano)
-    // =========================================================================
-    let workMins = 25;
-    let breakMins = 5;
-    let phase = 'work'; // 'work' | 'break'
-    let running = false;
-    let remainingSec = 25 * 60;
-    let endTimestamp = null;
-    let alarmRinging = false;
-    let msgIdx = 0;
+    // 6. TEMPORIZADOR + WEB WORKER
+    let workMins = state.workMins || 25;
+    let breakMins = state.breakMins || 5;
+    let phase = 'work', running = false, remainingSec = workMins * 60, endTimestamp = null, alarmRinging = false, msgIdx = 0;
 
-    const workerCode = `
-      let timer = null;
-      self.onmessage = function(e) {
-        if (e.data === 'start') {
-          if (timer) clearInterval(timer);
-          timer = setInterval(() => self.postMessage('tick'), 500);
-        } else if (e.data === 'stop') {
-          if (timer) { clearInterval(timer); timer = null; }
-        }
-      };
-    `;
-    const workerBlob = new Blob([workerCode], { type: 'application/javascript' });
-    const tickWorker = new Worker(URL.createObjectURL(workerBlob));
+    const workerCode = `let timer=null;self.onmessage=function(e){if(e.data==='start'){if(timer)clearInterval(timer);timer=setInterval(()=>self.postMessage('tick'),500);}else if(e.data==='stop'){if(timer){clearInterval(timer);timer=null;}}};`;
+    const tickWorker = new Worker(URL.createObjectURL(new Blob([workerCode], { type: 'application/javascript' })));
     tickWorker.onmessage = () => syncTimer();
 
     function selectPreset(w, b, btn) {
       if (running || alarmRinging) return;
-      workMins = w;
-      breakMins = b;
-      phase = 'work';
-      remainingSec = w * 60;
+      workMins = w; breakMins = b; phase = 'work'; remainingSec = w * 60;
+      state.workMins = w; state.breakMins = b; saveState();
+      document.getElementById('customWork').value = w;
+      document.getElementById('customBreak').value = b;
       document.querySelectorAll('.preset-btn').forEach(el => el.classList.remove('active'));
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
       updateTimerUI();
+      updateTodoPreview();
+      renderTodos();
+    }
+
+    function applyCustomTimer() {
+      if (running || alarmRinging) { showToast('Pausa el reloj para cambiar el tiempo'); return; }
+      const w = Math.max(1, Math.min(180, parseInt(document.getElementById('customWork').value, 10) || 25));
+      const b = Math.max(1, Math.min(60, parseInt(document.getElementById('customBreak').value, 10) || 5));
+      document.querySelectorAll('.preset-btn').forEach(el => el.classList.remove('active'));
+      workMins = w; breakMins = b; phase = 'work'; remainingSec = w * 60;
+      state.workMins = w; state.breakMins = b; saveState();
+      updateTimerUI();
+      updateTodoPreview();
+      renderTodos();
+      showToast(`⏱ Temporizador ajustado a ${w} / ${b} min`);
     }
 
     function toggleTimer() {
       if (alarmRinging) return;
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().catch(() => {});
-      }
+      if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
       if (!running) {
         running = true;
         endTimestamp = Date.now() + remainingSec * 1000;
@@ -1377,11 +1022,8 @@
     }
 
     function resetTimer() {
-      running = false;
-      alarmRinging = false;
-      endTimestamp = null;
-      tickWorker.postMessage('stop');
-      stopAllAudio();
+      running = false; alarmRinging = false; endTimestamp = null;
+      tickWorker.postMessage('stop'); stopAllAudio();
       remainingSec = (phase === 'work' ? workMins : breakMins) * 60;
       document.getElementById('alarmStopWrap').style.display = 'none';
       document.getElementById('phaseMessage').textContent = 'Listo para empezar cuando tú digas';
@@ -1395,181 +1037,175 @@
       updateTimerUI();
       if (diff <= 0) handlePhaseComplete();
     }
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) syncTimer();
-    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncTimer(); });
 
     function handlePhaseComplete() {
-      running = false;
-      endTimestamp = null;
-      tickWorker.postMessage('stop');
-      alarmRinging = true;
-
+      running = false; endTimestamp = null; tickWorker.postMessage('stop'); alarmRinging = true;
       if (phase === 'work') {
         const prevBlocks = state.blocks;
-        state.blocks += 1;
-        state.minutes += workMins;
-        // Equipar automáticamente lo nuevo que se desbloquee
+        state.blocks += 1; state.minutes += workMins;
         const newlyUnlocked = ALL_UNLOCKS.filter(u => u.req > prevBlocks && u.req <= state.blocks);
-        newlyUnlocked.forEach(u => {
-          if (u.type === 'decoración' && !state.decor.includes(u.id)) state.decor.push(u.id);
-        });
-        saveState();
-        renderAllUI();
+        newlyUnlocked.forEach(u => { if (u.type === 'decoración' && !state.decor.includes(u.id)) state.decor.push(u.id); });
+        saveState(); renderAllUI();
         playAlarmById(state.workAlarm, true);
-        sendNotification('¡Bloque completado! 🎉', 'Hora de parar la alarma y tomar un descanso.');
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try { new Notification('¡Bloque completado! 🎉', { body: 'Para la alarma para descansar.' }); } catch {}
+        }
         document.getElementById('phaseMessage').textContent = '¡Bloque conseguido! Para la alarma para descansar.';
         if (newlyUnlocked.length) openUnlockModal(newlyUnlocked[newlyUnlocked.length - 1]);
       } else {
         playAlarmById(state.breakAlarm, true);
-        sendNotification('Descanso terminado 🌿', 'Listo para volver a concentrarte.');
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try { new Notification('Descanso terminado 🌿', { body: 'Listo para volver a concentrarte.' }); } catch {}
+        }
         document.getElementById('phaseMessage').textContent = '¡Descanso terminado! Pulsa para volver al enfoque.';
       }
-
       document.getElementById('alarmStopWrap').style.display = 'flex';
       updateTimerUI();
     }
 
     function stopAlarmAndAdvance() {
-      stopAllAudio();
-      alarmRinging = false;
+      stopAllAudio(); alarmRinging = false;
       document.getElementById('alarmStopWrap').style.display = 'none';
       phase = phase === 'work' ? 'break' : 'work';
       remainingSec = (phase === 'work' ? workMins : breakMins) * 60;
-      document.getElementById('phaseMessage').textContent =
-        phase === 'work' ? 'Nuevo bloque listo. ¡A por ello!' : 'Descanso listo. ¡Relájate un poco!';
+      document.getElementById('phaseMessage').textContent = phase === 'work' ? 'Nuevo bloque listo. ¡A por ello!' : 'Descanso listo. ¡Relájate un poco!';
       updateTimerUI();
     }
 
-    function sendNotification(title, body) {
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try { new Notification(title, { body }); } catch {}
-      }
-    }
-
     function updateTimerUI() {
-      const m = Math.floor(remainingSec / 60);
-      const s = remainingSec % 60;
-      document.getElementById('timerDisplay').textContent =
-        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const m = Math.floor(remainingSec / 60), s = remainingSec % 60;
+      document.getElementById('timerDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
       const badge = document.getElementById('phaseBadge');
       badge.textContent = phase === 'work' ? 'Enfoque' : 'Descanso';
       badge.classList.toggle('break', phase === 'break');
       document.getElementById('startPauseBtn').textContent = running ? '⏸ Pausar' : '▶ Iniciar';
     }
 
-    // =========================================================================
-    // 7. MINI TO-DO POR HORAS
-    // =========================================================================
+    // 7. PLANIFICADOR POR RANGO HORARIO + CÁLCULO DE BLOQUES
+    function diffMinutes(startStr, endStr) {
+      if (!startStr || !endStr) return 0;
+      const [h1, m1] = startStr.split(':').map(Number);
+      const [h2, m2] = endStr.split(':').map(Number);
+      let diff = (h2 * 60 + m2) - (h1 * 60 + m1);
+      if (diff <= 0) diff += 24 * 60;
+      return diff;
+    }
+
+    function calcBlocksForRange(mins) {
+      const cycle = Math.max(1, workMins + breakMins);
+      return Math.max(1, Math.floor((mins + breakMins) / cycle));
+    }
+
+    function updateTodoPreview() {
+      const s = document.getElementById('todoStart').value;
+      const e = document.getElementById('todoEnd').value;
+      const mins = diffMinutes(s, e);
+      const blocks = calcBlocksForRange(mins);
+      document.getElementById('todoPreviewHint').textContent =
+        `Tramo de ${mins} min → ~${blocks} ${blocks === 1 ? 'bloque' : 'bloques'} con tu temporizador ${workMins}/${breakMins}`;
+    }
+
     function addTodo(e) {
       e.preventDefault();
-      const time = document.getElementById('todoTime').value || '';
+      const start = document.getElementById('todoStart').value || '';
+      const end = document.getElementById('todoEnd').value || '';
       const text = document.getElementById('todoText').value.trim();
       if (!text) return;
-      state.todos.push({ id: Date.now(), time, text, done: false });
-      state.todos.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+      state.todos.push({ id: Date.now(), start, end, text, done: false });
+      state.todos.sort((a, b) => (a.start || '99:99').localeCompare(b.start || '99:99'));
       document.getElementById('todoText').value = '';
-      saveState();
-      renderTodos();
+      saveState(); renderTodos();
     }
 
     function toggleTodoDone(id) {
       const t = state.todos.find(x => x.id === id);
       if (!t) return;
       t.done = !t.done;
-      if (t.done) state.tasksDone += 1;
-      else state.tasksDone = Math.max(0, state.tasksDone - 1);
-      saveState();
-      renderTodos();
-      renderStats();
+      if (t.done) state.tasksDone += 1; else state.tasksDone = Math.max(0, state.tasksDone - 1);
+      saveState(); renderTodos(); renderStats();
     }
 
     function setActiveTodo(id) {
       state.activeTodoId = state.activeTodoId === id ? null : id;
-      saveState();
-      renderTodos();
+      saveState(); renderTodos();
     }
 
     function deleteTodo(id) {
       state.todos = state.todos.filter(x => x.id !== id);
       if (state.activeTodoId === id) state.activeTodoId = null;
-      saveState();
-      renderTodos();
+      saveState(); renderTodos();
     }
 
     function renderTodos() {
       const list = document.getElementById('todoList');
       const banner = document.getElementById('activeTaskBanner');
       const active = state.todos.find(t => t.id === state.activeTodoId);
-      banner.textContent = active
-        ? `Enfocando en: ${active.time ? active.time + ' · ' : ''}${active.text}`
-        : 'Sin tarea fijada — elige una en tu planificador';
+      if (active) {
+        const mins = diffMinutes(active.start, active.end);
+        const blocks = calcBlocksForRange(mins);
+        banner.textContent = `Enfocando: ${active.text} (${active.start}–${active.end} · ${blocks} blq)`;
+      } else {
+        banner.textContent = 'Sin tarea fijada — elige una en tu planificador';
+      }
 
       if (!state.todos.length) {
-        list.innerHTML = '<div class="muted">Añade tu primera tarea del día con una hora aproximada.</div>';
+        list.innerHTML = '<div class="muted">Añade una tarea con hora de inicio y fin para ver cuántos bloques te recomienda el reloj.</div>';
         return;
       }
-      list.innerHTML = state.todos.map(t => `
-        <div class="todo-item ${t.done ? 'done' : ''} ${state.activeTodoId === t.id ? 'is-active' : ''}">
-          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodoDone(${t.id})" />
-          ${t.time ? `<span class="todo-time">${t.time}</span>` : ''}
-          <span class="todo-text" onclick="setActiveTodo(${t.id})">${escapeHtml(t.text)}</span>
-          <button class="todo-del" onclick="deleteTodo(${t.id})">✕</button>
-        </div>
-      `).join('');
+      list.innerHTML = state.todos.map(t => {
+        const mins = diffMinutes(t.start, t.end);
+        const blocks = calcBlocksForRange(mins);
+        return `
+          <div class="todo-item ${t.done ? 'done' : ''} ${state.activeTodoId === t.id ? 'is-active' : ''}">
+            <input type="checkbox" style="margin-top:3px" ${t.done ? 'checked' : ''} onchange="toggleTodoDone(${t.id})" />
+            <div class="todo-main" onclick="setActiveTodo(${t.id})">
+              <div class="todo-meta-row">
+                ${t.start && t.end ? `<span class="todo-time">${t.start} – ${t.end}</span>` : ''}
+                <span class="todo-blocks-pill">🍅 ${blocks} ${blocks === 1 ? 'bloque' : 'bloques'} (${workMins}/${breakMins})</span>
+              </div>
+              <div class="todo-text">${escapeHtml(t.text)}</div>
+            </div>
+            <button class="todo-del" onclick="deleteTodo(${t.id})">✕</button>
+          </div>
+        `;
+      }).join('');
     }
 
-    // =========================================================================
-    // 8. DECORACIÓN, PAISAJES, STATS Y TABS
-    // =========================================================================
+    // 8. UI GENERAL
     function openTab(name) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       document.querySelectorAll('.tab-body').forEach(b => b.classList.toggle('active', b.id === 'tab-' + name));
     }
 
     function renderUnlockables() {
-      const lg = document.getElementById('landscapeGrid');
-      lg.innerHTML = LANDSCAPES.map(item => {
-        const unlocked = state.blocks >= item.req;
-        const equipped = state.landscape === item.id;
-        return `<div class="unlock-item ${unlocked ? '' : 'locked'} ${equipped ? 'equipped' : ''}"
-          onclick="${unlocked ? `setLandscape('${item.id}')` : ''}">
+      document.getElementById('landscapeGrid').innerHTML = LANDSCAPES.map(item => {
+        const unlocked = state.blocks >= item.req, equipped = state.landscape === item.id;
+        return `<div class="unlock-item ${unlocked ? '' : 'locked'} ${equipped ? 'equipped' : ''}" onclick="${unlocked ? `setLandscape('${item.id}')` : ''}">
           <div class="unlock-top"><span>${item.icon} ${item.name}</span><span>${equipped ? '✓' : unlocked ? '' : '🔒'}</span></div>
-          <div class="unlock-meta">${unlocked ? (equipped ? 'Vista activa' : 'Pulsa para usar') : `Bloque ${item.req}`}</div>
-        </div>`;
+          <div class="unlock-meta">${unlocked ? (equipped ? 'Vista activa' : 'Pulsa para usar') : `Bloque ${item.req}`}</div></div>`;
       }).join('');
 
-      const li = document.getElementById('lightingGrid');
-      li.innerHTML = LIGHTINGS.map(item => {
-        const unlocked = state.blocks >= item.req;
-        const equipped = state.lighting === item.id;
-        return `<div class="unlock-item ${unlocked ? '' : 'locked'} ${equipped ? 'equipped' : ''}"
-          onclick="${unlocked ? `setLighting('${item.id}')` : ''}">
+      document.getElementById('lightingGrid').innerHTML = LIGHTINGS.map(item => {
+        const unlocked = state.blocks >= item.req, equipped = state.lighting === item.id;
+        return `<div class="unlock-item ${unlocked ? '' : 'locked'} ${equipped ? 'equipped' : ''}" onclick="${unlocked ? `setLighting('${item.id}')` : ''}">
           <div class="unlock-top"><span>${item.icon} ${item.name}</span><span>${equipped ? '✓' : unlocked ? '' : '🔒'}</span></div>
-          <div class="unlock-meta">${unlocked ? (equipped ? 'Luz activa' : 'Pulsa para usar') : `Bloque ${item.req}`}</div>
-        </div>`;
+          <div class="unlock-meta">${unlocked ? (equipped ? 'Luz activa' : 'Pulsa para usar') : `Bloque ${item.req}`}</div></div>`;
       }).join('');
 
-      const dg = document.getElementById('decorGrid');
-      dg.innerHTML = DECOR_ITEMS.map(item => {
-        const unlocked = state.blocks >= item.req;
-        const equipped = state.decor.includes(item.id);
-        return `<div class="unlock-item ${unlocked ? '' : 'locked'} ${equipped ? 'equipped' : ''}"
-          onclick="${unlocked ? `toggleDecor('${item.id}')` : ''}">
+      document.getElementById('decorGrid').innerHTML = DECOR_ITEMS.map(item => {
+        const unlocked = state.blocks >= item.req, equipped = state.decor.includes(item.id);
+        return `<div class="unlock-item ${unlocked ? '' : 'locked'} ${equipped ? 'equipped' : ''}" onclick="${unlocked ? `toggleDecor('${item.id}')` : ''}">
           <div class="unlock-top"><span>${item.icon} ${item.name}</span><span>${equipped ? '✓' : unlocked ? '' : '🔒'}</span></div>
-          <div class="unlock-meta">${unlocked ? (equipped ? 'Puesto en la sala' : 'Pulsa para poner') : `Bloque ${item.req}`}</div>
-        </div>`;
+          <div class="unlock-meta">${unlocked ? (equipped ? 'Puesto en la sala' : 'Pulsa para poner') : `Bloque ${item.req}`}</div></div>`;
       }).join('');
     }
 
     function setLandscape(id) { state.landscape = id; saveState(); renderUnlockables(); showToast('🪟 Paisaje actualizado'); }
     function setLighting(id) { state.lighting = id; saveState(); renderUnlockables(); showToast('💡 Iluminación actualizada'); }
     function toggleDecor(id) {
-      if (state.decor.includes(id)) state.decor = state.decor.filter(x => x !== id);
-      else state.decor.push(id);
-      saveState();
-      renderUnlockables();
+      if (state.decor.includes(id)) state.decor = state.decor.filter(x => x !== id); else state.decor.push(id);
+      saveState(); renderUnlockables();
     }
 
     function renderStats() {
@@ -1578,7 +1214,6 @@
       document.getElementById('headerMinutes').textContent = state.minutes;
       document.getElementById('headerUnlocks').textContent = unlockedCount;
       document.getElementById('headerTotalUnlocks').textContent = ALL_UNLOCKS.length;
-
       document.getElementById('statBlocks').textContent = state.blocks;
       document.getElementById('statMinutes').textContent = state.minutes;
       document.getElementById('statTasks').textContent = state.tasksDone;
@@ -1587,8 +1222,7 @@
       const next = ALL_UNLOCKS.find(u => u.req > state.blocks);
       if (next) {
         const pct = Math.min(100, Math.round((state.blocks / next.req) * 100));
-        document.getElementById('nextUnlockText').textContent =
-          `Próximo: ${next.icon} ${next.name} (bloque ${next.req})`;
+        document.getElementById('nextUnlockText').textContent = `Próximo: ${next.icon} ${next.name} (bloque ${next.req})`;
         document.getElementById('nextUnlockBar').style.width = pct + '%';
       } else {
         document.getElementById('nextUnlockText').textContent = '¡Has desbloqueado toda la habitación!';
@@ -1599,54 +1233,41 @@
     function openUnlockModal(item) {
       document.getElementById('unlockEmoji').textContent = item.icon;
       document.getElementById('unlockTitle').textContent = `¡Has desbloqueado: ${item.name}!`;
-      document.getElementById('unlockDesc').textContent = `Categoría: ${item.type}. Ya puedes verlo y personalizarlo en la pestaña "Sala".`;
+      document.getElementById('unlockDesc').textContent = `Categoría: ${item.type}. Ya puedes verlo en la pestaña "Sala".`;
       document.getElementById('unlockModal').classList.add('open');
     }
-
-    function closeUnlockModal() {
-      document.getElementById('unlockModal').classList.remove('open');
-    }
+    function closeUnlockModal() { document.getElementById('unlockModal').classList.remove('open'); }
 
     function resetProgress() {
       if (!confirm('¿Seguro que quieres reiniciar bloques, minutos y desbloqueos en este navegador?')) return;
       state = { ...defaultState, workAlarm: state.workAlarm, breakAlarm: state.breakAlarm };
-      saveState();
-      renderAllUI();
-      showToast('Progreso reiniciado');
+      saveState(); renderAllUI(); showToast('Progreso reiniciado');
     }
 
     function renderAllUI() {
-      renderTodos();
-      renderUnlockables();
-      renderStats();
-      updateTimerUI();
+      document.getElementById('customWork').value = workMins;
+      document.getElementById('customBreak').value = breakMins;
+      renderTodos(); updateTodoPreview(); renderUnlockables(); renderStats(); updateTimerUI();
       document.getElementById('soundToggleBtn').textContent = state.muted ? '🔇 Silencio' : '🔊 Sonido';
     }
 
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('sceneToast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     function escapeHtml(str) {
       return str.replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
     }
 
-    // =========================================================================
-    // 9. ILUSTRACIÓN VECTORIAL MODERNA (No pixel art) EN CANVAS
-    // =========================================================================
+    // 9. ESCENA VECTORIAL CON PROPORCIONES REALES (960x600)
     const canvas = document.getElementById('roomCanvas');
     const ctx = canvas.getContext('2d');
     let t = 0;
 
-    function roundRect(x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, r);
-    }
+    function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 
     function drawWindowLandscape(x, y, w, h) {
       ctx.save();
@@ -1654,7 +1275,7 @@
       ctx.clip();
 
       const L = state.landscape;
-      let sky = ctx.createLinearGradient(x, y, x, y + h);
+      const sky = ctx.createLinearGradient(x, y, x, y + h);
       if (L === 'sky') { sky.addColorStop(0, '#9bd0ea'); sky.addColorStop(1, '#e8f4f8'); }
       if (L === 'meadow') { sky.addColorStop(0, '#f29f79'); sky.addColorStop(1, '#fde0b5'); }
       if (L === 'forest') { sky.addColorStop(0, '#8ba9a6'); sky.addColorStop(1, '#d7e3dc'); }
@@ -1662,120 +1283,66 @@
       if (L === 'coast') { sky.addColorStop(0, '#5a6fa0'); sky.addColorStop(0.55, '#e69f85'); sky.addColorStop(1, '#f7d6a8'); }
       if (L === 'city') { sky.addColorStop(0, '#1f2a44'); sky.addColorStop(1, '#435378'); }
       if (L === 'aurora') { sky.addColorStop(0, '#122136'); sky.addColorStop(1, '#244757'); }
-      ctx.fillStyle = sky;
-      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = sky; ctx.fillRect(x, y, w, h);
 
-      // Sol / Luna
       if (L === 'city' || L === 'aurora') {
-        ctx.fillStyle = '#fff5d1';
-        ctx.beginPath(); ctx.arc(x + w - 58, y + 48, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff5d1'; ctx.beginPath(); ctx.arc(x + w - 62, y + 52, 20, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = 'rgba(255,255,255,0.75)';
         for (let i = 0; i < 18; i++) {
-          const sx = x + ((i * 47) % w);
-          const sy = y + ((i * 29) % 100) + 10;
-          ctx.beginPath(); ctx.arc(sx, sy, (i % 3 === 0 ? 1.8 : 1), 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x + ((i * 53) % w), y + ((i * 31) % 105) + 12, i % 3 === 0 ? 1.8 : 1, 0, Math.PI * 2); ctx.fill();
         }
       } else {
-        ctx.fillStyle = 'rgba(255, 245, 200, 0.9)';
-        ctx.beginPath(); ctx.arc(x + w - 64, y + 54, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 245, 200, 0.9)'; ctx.beginPath(); ctx.arc(x + w - 68, y + 56, 26, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Aurora waves
       if (L === 'aurora') {
-        ctx.globalAlpha = 0.45;
-        ctx.fillStyle = '#5eead4';
-        ctx.beginPath();
-        ctx.moveTo(x, y + 90);
-        for (let px = 0; px <= w; px += 20) {
-          ctx.lineTo(x + px, y + 72 + Math.sin(t * 0.03 + px * 0.03) * 18);
-        }
-        ctx.lineTo(x + w, y + 135);
-        ctx.lineTo(x, y + 135);
-        ctx.closePath();
-        ctx.fill();
-        ctx.globalAlpha = 1;
+        ctx.globalAlpha = 0.45; ctx.fillStyle = '#5eead4'; ctx.beginPath(); ctx.moveTo(x, y + 95);
+        for (let px = 0; px <= w; px += 20) ctx.lineTo(x + px, y + 76 + Math.sin(t * 0.03 + px * 0.03) * 18);
+        ctx.lineTo(x + w, y + 145); ctx.lineTo(x, y + 145); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
       }
 
-      // Nubes suaves
       if (L === 'sky' || L === 'meadow' || L === 'mountains') {
         const cx = x + ((t * 0.25) % (w + 90)) - 45;
-        ctx.fillStyle = 'rgba(255,255,255,0.8)';
-        ctx.beginPath();
-        ctx.arc(cx, y + 58, 18, 0, Math.PI * 2);
-        ctx.arc(cx + 22, y + 52, 22, 0, Math.PI * 2);
-        ctx.arc(cx + 44, y + 60, 16, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.beginPath(); ctx.arc(cx, y + 60, 18, 0, Math.PI * 2); ctx.arc(cx + 22, y + 54, 22, 0, Math.PI * 2); ctx.arc(cx + 44, y + 62, 16, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Detalles inferiores
       if (L === 'meadow' || L === 'sky') {
-        ctx.fillStyle = L === 'meadow' ? '#92a86b' : '#96c291';
-        ctx.beginPath();
-        ctx.ellipse(x + 90, y + h, 170, 58, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = L === 'meadow' ? '#7a9255' : '#7eb07b';
-        ctx.beginPath();
-        ctx.ellipse(x + 250, y + h + 8, 180, 62, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = L === 'meadow' ? '#92a86b' : '#96c291'; ctx.beginPath(); ctx.ellipse(x + 95, y + h, 185, 62, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = L === 'meadow' ? '#7a9255' : '#7eb07b'; ctx.beginPath(); ctx.ellipse(x + 265, y + h + 8, 195, 66, 0, 0, Math.PI * 2); ctx.fill();
       } else if (L === 'forest') {
-        ctx.fillStyle = '#52736d';
-        ctx.fillRect(x, y + h - 55, w, 55);
+        ctx.fillStyle = '#52736d'; ctx.fillRect(x, y + h - 58, w, 58);
         ctx.fillStyle = '#38544f';
-        for (let i = 0; i < 9; i++) {
-          const tx = x + i * 38 + 10;
-          ctx.beginPath();
-          ctx.moveTo(tx, y + h - 18);
-          ctx.lineTo(tx + 18, y + h - 85 - (i % 3) * 14);
-          ctx.lineTo(tx + 36, y + h - 18);
-          ctx.closePath();
-          ctx.fill();
+        for (let i = 0; i < 10; i++) {
+          const tx = x + i * 36 + 6;
+          ctx.beginPath(); ctx.moveTo(tx, y + h - 18); ctx.lineTo(tx + 18, y + h - 90 - (i % 3) * 14); ctx.lineTo(tx + 36, y + h - 18); ctx.closePath(); ctx.fill();
         }
       } else if (L === 'mountains' || L === 'aurora') {
         ctx.fillStyle = L === 'aurora' ? '#243a4d' : '#7e99ad';
-        ctx.beginPath();
-        ctx.moveTo(x - 10, y + h);
-        ctx.lineTo(x + 85, y + 85);
-        ctx.lineTo(x + 170, y + h);
-        ctx.lineTo(x + 240, y + 72);
-        ctx.lineTo(x + w + 10, y + h);
-        ctx.closePath();
-        ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x - 10, y + h); ctx.lineTo(x + 90, y + 90); ctx.lineTo(x + 180, y + h); ctx.lineTo(x + 255, y + 76); ctx.lineTo(x + w + 10, y + h); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#f8fafc';
-        ctx.beginPath(); ctx.moveTo(x + 63, y + 114); ctx.lineTo(x + 85, y + 85); ctx.lineTo(x + 107, y + 114); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(x + 218, y + 104); ctx.lineTo(x + 240, y + 72); ctx.lineTo(x + 265, y + 104); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x + 67, y + 120); ctx.lineTo(x + 90, y + 90); ctx.lineTo(x + 113, y + 120); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x + 231, y + 110); ctx.lineTo(x + 255, y + 76); ctx.lineTo(x + 281, y + 110); ctx.fill();
       } else if (L === 'coast') {
-        ctx.fillStyle = '#355c7d';
-        ctx.fillRect(x, y + h - 62, w, 62);
-        ctx.fillStyle = '#f8e9d2';
-        ctx.fillRect(x + 210, y + h - 98, 18, 42);
-        ctx.fillStyle = '#c75c5c';
-        ctx.fillRect(x + 210, y + h - 106, 18, 9);
+        ctx.fillStyle = '#355c7d'; ctx.fillRect(x, y + h - 66, w, 66);
+        ctx.fillStyle = '#f8e9d2'; ctx.fillRect(x + 225, y + h - 104, 18, 44);
+        ctx.fillStyle = '#c75c5c'; ctx.fillRect(x + 225, y + h - 112, 18, 9);
       } else if (L === 'city') {
         ctx.fillStyle = '#141b2d';
-        const heights = [68, 102, 82, 128, 90, 112, 76, 98];
-        heights.forEach((bh, i) => {
-          const bx = x + i * 40;
-          ctx.fillRect(bx, y + h - bh, 34, bh);
+        [72, 108, 86, 134, 96, 118, 80, 104].forEach((bh, i) => {
+          const bx = x + i * 42;
+          ctx.fillRect(bx, y + h - bh, 36, bh);
           ctx.fillStyle = '#ffd97d';
-          for (let wy = y + h - bh + 12; wy < y + h - 14; wy += 16) {
-            ctx.fillRect(bx + 7, wy, 6, 7);
-            ctx.fillRect(bx + 19, wy, 6, 7);
-          }
+          for (let wy = y + h - bh + 12; wy < y + h - 14; wy += 16) { ctx.fillRect(bx + 8, wy, 6, 7); ctx.fillRect(bx + 20, wy, 6, 7); }
           ctx.fillStyle = '#141b2d';
         });
       }
-
       ctx.restore();
 
-      // Marco de ventana
-      ctx.strokeStyle = '#fff9f0';
-      ctx.lineWidth = 10;
-      roundRect(x, y, w, h, 16);
-      ctx.stroke();
-      ctx.lineWidth = 5;
-      ctx.beginPath();
+      ctx.strokeStyle = '#fff9f0'; ctx.lineWidth = 10; roundRect(x, y, w, h, 16); ctx.stroke();
+      ctx.lineWidth = 5; ctx.beginPath();
       ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h);
-      ctx.moveTo(x, y + h / 2 + 10); ctx.lineTo(x + w, y + h / 2 + 10);
+      ctx.moveTo(x, y + h / 2 + 8); ctx.lineTo(x + w, y + h / 2 + 8);
       ctx.stroke();
     }
 
@@ -1784,7 +1351,6 @@
       const W = canvas.width, H = canvas.height;
       const d = (id) => state.decor.includes(id);
 
-      // Pared y suelo según iluminación
       const wallColors = {
         day: ['#f6ede1', '#e8dac7'],
         sunset: ['#f2d1be', '#e0b39d'],
@@ -1793,207 +1359,150 @@
         cozy: ['#593c31', '#3d2820'],
       };
       const [wc1, wc2] = wallColors[state.lighting] || wallColors.day;
-      const wg = ctx.createLinearGradient(0, 0, 0, 380);
+      const wg = ctx.createLinearGradient(0, 0, 0, 425);
       wg.addColorStop(0, wc1); wg.addColorStop(1, wc2);
-      ctx.fillStyle = wg;
-      ctx.fillRect(0, 0, W, 385);
+      ctx.fillStyle = wg; ctx.fillRect(0, 0, W, 425);
 
-      // Suelo madera
       ctx.fillStyle = state.lighting === 'night' ? '#3a2e28' : '#b78d6a';
-      ctx.fillRect(0, 385, W, H - 385);
+      ctx.fillRect(0, 425, W, H - 425);
       ctx.fillStyle = 'rgba(0,0,0,0.06)';
-      for (let fy = 415; fy < H; fy += 34) ctx.fillRect(0, fy, W, 2);
+      for (let fy = 458; fy < H; fy += 34) ctx.fillRect(0, fy, W, 2);
 
-      // Alfombra desbloqueable
       if (d('rug')) {
-        ctx.fillStyle = '#d9b59c';
-        roundRect(140, 442, 620, 74, 24);
-        ctx.fill();
-        ctx.strokeStyle = '#fff5ea';
-        ctx.lineWidth = 3;
-        roundRect(156, 452, 588, 54, 18);
-        ctx.stroke();
+        ctx.fillStyle = '#d9b59c'; roundRect(150, 488, 660, 82, 26); ctx.fill();
+        ctx.strokeStyle = '#fff5ea'; ctx.lineWidth = 3; roundRect(166, 498, 628, 62, 18); ctx.stroke();
       }
 
-      // Ventana central
-      drawWindowLandscape(290, 56, 320, 215);
+      drawWindowLandscape(310, 58, 340, 224);
 
-      // Guirnalda de luces
       if (d('garland')) {
-        ctx.strokeStyle = '#5c4b3c';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(40, 46);
-        ctx.quadraticCurveTo(450, 108, 860, 42);
-        ctx.stroke();
+        ctx.strokeStyle = '#5c4b3c'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(40, 46); ctx.quadraticCurveTo(480, 108, 920, 42); ctx.stroke();
         for (let i = 1; i < 12; i++) {
-          const px = 40 + i * 68;
-          const py = 46 + Math.sin((i / 12) * Math.PI) * 32;
+          const px = 40 + i * 74, py = 46 + Math.sin((i / 12) * Math.PI) * 32;
           ctx.fillStyle = `rgba(255, 224, 130, ${0.78 + Math.sin(t * 0.05 + i) * 0.2})`;
           ctx.beginPath(); ctx.arc(px, py + 4, 6, 0, Math.PI * 2); ctx.fill();
         }
       }
 
-      // Pósters pared
       if (d('poster1')) {
-        ctx.fillStyle = '#fffaf3'; roundRect(95, 78, 92, 118, 8); ctx.fill();
-        ctx.fillStyle = '#6b8e78'; ctx.beginPath(); ctx.ellipse(141, 136, 22, 34, -0.25, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#486352'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(141, 106); ctx.lineTo(141, 170); ctx.stroke();
+        ctx.fillStyle = '#fffaf3'; roundRect(96, 80, 96, 122, 8); ctx.fill();
+        ctx.fillStyle = '#6b8e78'; ctx.beginPath(); ctx.ellipse(144, 140, 22, 34, -0.25, 0, Math.PI * 2); ctx.fill();
       }
       if (d('poster2')) {
-        ctx.fillStyle = '#2d3748'; roundRect(708, 72, 96, 122, 8); ctx.fill();
-        ctx.fillStyle = '#f6e05e'; ctx.beginPath(); ctx.arc(756, 126, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#2d3748'; roundRect(764, 76, 100, 126, 8); ctx.fill();
+        ctx.fillStyle = '#f6e05e'; ctx.beginPath(); ctx.arc(814, 132, 22, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Estantería izquierda
-      ctx.fillStyle = '#8d6447';
-      roundRect(62, 240, 185, 16, 6); ctx.fill();
-      if (d('books')) {
-        const cols = ['#c97f5d', '#6b8e78', '#5e7e99', '#d8a45e'];
-        cols.forEach((c, i) => {
-          ctx.fillStyle = c;
-          roundRect(78 + i * 18, 192 - (i % 2) * 8, 15, 48 + (i % 2) * 8, 3);
-          ctx.fill();
-        });
-      }
+      // Estanterías
+      ctx.fillStyle = '#8d6447'; roundRect(64, 250, 195, 16, 6); ctx.fill();
+      if (d('books')) ['#c97f5d', '#6b8e78', '#5e7e99', '#d8a45e'].forEach((c, i) => {
+        ctx.fillStyle = c; roundRect(82 + i * 19, 200 - (i % 2) * 8, 15, 50 + (i % 2) * 8, 3); ctx.fill();
+      });
       if (d('succulent')) {
-        ctx.fillStyle = '#c97f5d'; roundRect(162, 214, 34, 26, 6); ctx.fill();
-        ctx.fillStyle = '#6b8e78'; ctx.beginPath(); ctx.arc(179, 208, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#c97f5d'; roundRect(170, 224, 34, 26, 6); ctx.fill();
+        ctx.fillStyle = '#6b8e78'; ctx.beginPath(); ctx.arc(187, 218, 14, 0, Math.PI * 2); ctx.fill();
       }
       if (d('fern')) {
-        ctx.fillStyle = '#d4b499'; roundRect(204, 210, 32, 30, 6); ctx.fill();
+        ctx.fillStyle = '#d4b499'; roundRect(212, 220, 32, 30, 6); ctx.fill();
         ctx.fillStyle = '#4f7c5b';
-        for (let i = -2; i <= 2; i++) {
-          ctx.beginPath(); ctx.ellipse(220 + i * 7, 194 + Math.abs(i) * 4, 6, 16, i * 0.35, 0, Math.PI * 2); ctx.fill();
-        }
+        for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(228 + i * 7, 204 + Math.abs(i) * 4, 6, 16, i * 0.35, 0, Math.PI * 2); ctx.fill(); }
       }
 
-      // Estantería derecha
-      ctx.fillStyle = '#8d6447';
-      roundRect(656, 240, 185, 16, 6); ctx.fill();
+      ctx.fillStyle = '#8d6447'; roundRect(700, 250, 195, 16, 6); ctx.fill();
       if (d('globe')) {
-        ctx.fillStyle = '#5c8ab0'; ctx.beginPath(); ctx.arc(695, 204, 22, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#79a87a'; ctx.beginPath(); ctx.arc(688, 198, 9, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#5c4b3c'; ctx.fillRect(687, 226, 16, 14);
+        ctx.fillStyle = '#5c8ab0'; ctx.beginPath(); ctx.arc(740, 214, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#79a87a'; ctx.beginPath(); ctx.arc(734, 208, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#5c4b3c'; ctx.fillRect(732, 236, 16, 14);
       }
       if (d('camera')) {
-        ctx.fillStyle = '#3a2e25'; roundRect(732, 210, 44, 30, 5); ctx.fill();
-        ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(754, 225, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3a2e25'; roundRect(778, 220, 46, 30, 5); ctx.fill();
+        ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(801, 235, 9, 0, Math.PI * 2); ctx.fill();
       }
       if (d('hanging')) {
-        ctx.fillStyle = '#b97e5d'; roundRect(790, 214, 34, 26, 6); ctx.fill();
+        ctx.fillStyle = '#b97e5d'; roundRect(838, 224, 34, 26, 6); ctx.fill();
         ctx.strokeStyle = '#5f8b67'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(800, 232); ctx.quadraticCurveTo(792, 275, 804, 308); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(814, 232); ctx.quadraticCurveTo(828, 282, 818, 320); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(848, 242); ctx.quadraticCurveTo(840, 286, 852, 320); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(862, 242); ctx.quadraticCurveTo(876, 294, 866, 330); ctx.stroke();
       }
 
       // Escritorio principal
-      ctx.fillStyle = '#c89e76';
-      roundRect(145, 326, 610, 28, 10); ctx.fill();
-      ctx.fillStyle = '#a37953';
-      ctx.fillRect(178, 354, 24, 118);
-      ctx.fillRect(698, 354, 24, 118);
+      ctx.fillStyle = '#c89e76'; roundRect(130, 368, 700, 30, 10); ctx.fill();
+      ctx.fillStyle = '#a37953'; ctx.fillRect(168, 398, 26, 128); ctx.fillRect(766, 398, 26, 128);
 
-      // Lámpara articulada (izq mesa)
-      ctx.fillStyle = '#3d5245';
-      ctx.beginPath(); ctx.ellipse(205, 324, 28, 7, 0, 0, Math.PI * 2); ctx.fill();
+      // Lámpara
+      ctx.fillStyle = '#3d5245'; ctx.beginPath(); ctx.ellipse(205, 366, 30, 8, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#3d5245'; ctx.lineWidth = 6;
-      ctx.beginPath(); ctx.moveTo(205, 320); ctx.lineTo(188, 266); ctx.lineTo(222, 234); ctx.stroke();
-      ctx.fillStyle = '#567562';
-      ctx.beginPath(); ctx.moveTo(204, 242); ctx.lineTo(246, 224); ctx.lineTo(234, 260); ctx.closePath(); ctx.fill();
-      if (state.lighting === 'night' || state.lighting === 'cozy') {
-        const lg = ctx.createRadialGradient(232, 258, 10, 232, 310, 120);
-        lg.addColorStop(0, 'rgba(255, 225, 145, 0.38)');
-        lg.addColorStop(1, 'rgba(255, 225, 145, 0)');
-        ctx.fillStyle = lg;
-        ctx.beginPath(); ctx.arc(232, 300, 120, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(205, 362); ctx.lineTo(186, 302); ctx.lineTo(224, 266); ctx.stroke();
+      ctx.fillStyle = '#567562'; ctx.beginPath(); ctx.moveTo(206, 274); ctx.lineTo(250, 254); ctx.lineTo(238, 294); ctx.closePath(); ctx.fill();
+
+      // Taza
+      const drinkCols = ['#6f4e37', '#7fa67a', '#523426', '#d8a45e'];
+      ctx.fillStyle = '#fffaf3'; roundRect(268, 330, 42, 38, 9); ctx.fill();
+      ctx.fillStyle = drinkCols[state.drinkIndex % 4]; ctx.beginPath(); ctx.ellipse(289, 332, 18, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 2;
+      for (let i = 0; i < 2; i++) {
+        ctx.beginPath(); ctx.moveTo(282 + i * 14, 322);
+        ctx.quadraticCurveTo(282 + i * 14 + Math.sin(t * 0.06 + i) * 5, 306, 282 + i * 14, 294); ctx.stroke();
       }
 
-      // Portátil central (interactivo)
-      ctx.fillStyle = '#475569';
-      roundRect(356, 238, 188, 86, 10); ctx.fill();
+      // Portátil con proporción 16:10 real (no aplastado)
+      ctx.fillStyle = '#475569'; roundRect(364, 248, 192, 118, 12); ctx.fill();
       const screenCols = ['#f8fafc', '#1e293b', '#ecfdf5'];
-      ctx.fillStyle = screenCols[state.laptopMode % 3];
-      roundRect(364, 246, 172, 70, 6); ctx.fill();
+      ctx.fillStyle = screenCols[state.laptopMode % 3]; roundRect(374, 258, 172, 98, 7); ctx.fill();
       if (state.laptopMode % 3 === 0) {
         ctx.fillStyle = '#94a3b8';
-        ctx.fillRect(380, 262, 120, 6); ctx.fillRect(380, 276, 86, 6); ctx.fillRect(380, 290, 105, 6);
+        ctx.fillRect(390, 278, 126, 7); ctx.fillRect(390, 294, 92, 7); ctx.fillRect(390, 310, 112, 7); ctx.fillRect(390, 326, 74, 7);
       } else if (state.laptopMode % 3 === 1) {
         ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(384, 290, 18, 18); ctx.fillRect(412, 276, 18, 32); ctx.fillRect(440, 262, 18, 46);
+        ctx.fillRect(394, 322, 22, 22); ctx.fillRect(428, 302, 22, 42); ctx.fillRect(462, 280, 22, 64);
       } else {
-        ctx.fillStyle = '#6b8e78';
-        ctx.font = 'bold 14px sans-serif';
-        ctx.fillText('Focus Mode', 408, 286);
+        ctx.fillStyle = '#6b8e78'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('Focus Mode', 414, 312);
       }
-      ctx.fillStyle = '#cbd5e1';
-      roundRect(340, 322, 220, 10, 5); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; roundRect(346, 362, 228, 12, 6); ctx.fill();
 
-      // Taza caliente (interactiva)
-      const drinkCols = ['#6f4e37', '#7fa67a', '#523426', '#d8a45e'];
-      ctx.fillStyle = '#fffaf3';
-      roundRect(274, 294, 38, 32, 8); ctx.fill();
-      ctx.fillStyle = drinkCols[state.drinkIndex % 4];
-      ctx.beginPath(); ctx.ellipse(293, 296, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
-      // Vapor
-      ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2;
-      for (let i = 0; i < 2; i++) {
-        ctx.beginPath();
-        ctx.moveTo(286 + i * 14, 288);
-        ctx.quadraticCurveTo(286 + i * 14 + Math.sin(t * 0.06 + i) * 5, 274, 286 + i * 14, 264);
-        ctx.stroke();
-      }
+      // Cuaderno abierto y bien visible
+      ctx.fillStyle = '#fffaf3'; roundRect(594, 336, 108, 32, 6); ctx.fill();
+      ctx.strokeStyle = '#c89e76'; ctx.lineWidth = 2; roundRect(594, 336, 108, 32, 6); ctx.stroke();
+      ctx.fillStyle = '#6b8e78'; ctx.fillRect(646, 336, 4, 32);
+      ctx.fillStyle = '#a89a8c';
+      ctx.fillRect(606, 346, 32, 3); ctx.fillRect(606, 354, 26, 3);
+      ctx.fillRect(658, 346, 32, 3); ctx.fillRect(658, 354, 22, 3);
 
-      // Cuaderno (interactivo)
-      ctx.fillStyle = '#e8dfd1';
-      roundRect(574, 304, 86, 22, 4); ctx.fill();
-      ctx.fillStyle = '#6b8e78';
-      ctx.fillRect(615, 304, 4, 22);
-
-      // Tocadiscos vintage (derecha mesa)
-      ctx.fillStyle = '#7c5136';
-      roundRect(668, 288, 72, 38, 7); ctx.fill();
-      ctx.save();
-      ctx.translate(700, 294);
+      // Tocadiscos vintage
+      ctx.fillStyle = '#7c5136'; roundRect(720, 324, 84, 44, 8); ctx.fill();
+      ctx.save(); ctx.translate(762, 332);
       if (vinylSpinning) ctx.rotate(t * 0.08);
-      ctx.fillStyle = '#1f2937';
-      ctx.beginPath(); ctx.ellipse(0, 0, 26, 7, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#c97f5d';
-      ctx.beginPath(); ctx.ellipse(0, 0, 8, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.ellipse(0, 0, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#c97f5d'; ctx.beginPath(); ctx.ellipse(0, 0, 9, 2.8, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
-      // Decoración extra en mesa / suelo
+      // Decoración extra
       if (d('sprout')) {
-        ctx.fillStyle = '#c97f5d'; roundRect(236, 304, 24, 22, 5); ctx.fill();
-        ctx.fillStyle = '#6b8e78'; ctx.beginPath(); ctx.arc(248, 296, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#c97f5d'; roundRect(236, 342, 24, 26, 5); ctx.fill();
+        ctx.fillStyle = '#6b8e78'; ctx.beginPath(); ctx.arc(248, 334, 8, 0, Math.PI * 2); ctx.fill();
       }
       if (d('candle')) {
-        ctx.fillStyle = '#f8e9d2'; roundRect(544, 296, 18, 30, 4); ctx.fill();
-        ctx.fillStyle = '#f6ad55'; ctx.beginPath(); ctx.ellipse(553, 288, 4, 7, 0, 0, Math.PI * 2); ctx.fill();
-      }
-      if (d('clock')) {
-        ctx.fillStyle = '#d4b499'; roundRect(158, 294, 20, 32, 6); ctx.fill();
+        ctx.fillStyle = '#f8e9d2'; roundRect(566, 334, 18, 34, 4); ctx.fill();
+        ctx.fillStyle = '#f6ad55'; ctx.beginPath(); ctx.ellipse(575, 325, 4, 7, 0, 0, Math.PI * 2); ctx.fill();
       }
       if (d('cat')) {
-        // Gatito dormido en cojín a la izquierda
-        ctx.fillStyle = '#e6ccb2'; ctx.beginPath(); ctx.ellipse(106, 446, 42, 16, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#d48c5a'; ctx.beginPath(); ctx.ellipse(106, 434, 26, 15, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(124, 426, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e6ccb2'; ctx.beginPath(); ctx.ellipse(106, 488, 44, 17, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#d48c5a'; ctx.beginPath(); ctx.ellipse(106, 474, 28, 16, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(126, 466, 13, 0, Math.PI * 2); ctx.fill();
       }
       if (d('monstera')) {
-        ctx.fillStyle = '#c97f5d'; roundRect(764, 396, 48, 56, 10); ctx.fill();
+        ctx.fillStyle = '#c97f5d'; roundRect(822, 434, 52, 62, 10); ctx.fill();
         ctx.fillStyle = '#4c7c5c';
-        ctx.beginPath(); ctx.ellipse(780, 364, 22, 28, -0.35, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(802, 372, 20, 26, 0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(840, 398, 24, 32, -0.35, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(864, 408, 22, 28, 0.3, 0, Math.PI * 2); ctx.fill();
       }
       if (d('bonsai')) {
-        ctx.fillStyle = '#6b4c3b'; roundRect(52, 382, 46, 20, 5); ctx.fill();
-        ctx.fillStyle = '#f4b6c2'; ctx.beginPath(); ctx.arc(75, 354, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#6b4c3b'; roundRect(52, 418, 48, 22, 5); ctx.fill();
+        ctx.fillStyle = '#f4b6c2'; ctx.beginPath(); ctx.arc(76, 388, 28, 0, Math.PI * 2); ctx.fill();
       }
       if (d('trophy')) {
-        ctx.fillStyle = '#eab308';
-        roundRect(620, 222, 20, 18, 4); ctx.fill();
-        ctx.fillRect(626, 240, 8, 8);
+        ctx.fillStyle = '#eab308'; roundRect(666, 232, 20, 18, 4); ctx.fill(); ctx.fillRect(672, 250, 8, 8);
       }
 
       requestAnimationFrame(drawRoom);
@@ -2004,48 +1513,33 @@
       const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
       const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
 
-      // Taza
-      if (x >= 265 && x <= 320 && y >= 280 && y <= 332) {
+      if (x >= 262 && x <= 318 && y >= 320 && y <= 372) {
         state.drinkIndex = (state.drinkIndex + 1) % 4;
         const names = ['Café calentito ☕', 'Té matcha 🍵', 'Chocolate caliente 🍫', 'Infusión relajante 🫖'];
-        saveState();
-        showToast(names[state.drinkIndex]);
-        return;
+        saveState(); showToast(names[state.drinkIndex]); return;
       }
-      // Portátil
-      if (x >= 350 && x <= 550 && y >= 235 && y <= 330) {
-        state.laptopMode = (state.laptopMode + 1) % 3;
-        saveState();
-        showToast('💻 Pantalla cambiada');
-        return;
+      if (x >= 355 && x <= 565 && y >= 244 && y <= 372) {
+        state.laptopMode = (state.laptopMode + 1) % 3; saveState(); showToast('💻 Pantalla cambiada'); return;
       }
-      // Cuaderno
-      if (x >= 568 && x <= 662 && y >= 295 && y <= 332) {
-        const tip = STUDY_TIPS[state.tipIndex % STUDY_TIPS.length];
-        state.tipIndex++;
-        saveState();
-        showToast('💡 ' + tip);
-        return;
+      if (x >= 590 && x <= 708 && y >= 328 && y <= 372) {
+        const tip = STUDY_TIPS[state.tipIndex % STUDY_TIPS.length]; state.tipIndex++;
+        saveState(); showToast('💡 ' + tip); return;
       }
-      // Tocadiscos
-      if (x >= 664 && x <= 748 && y >= 278 && y <= 334) {
-        openTab('audio');
-        showToast('🎵 Gestor de música y alarmas');
-        return;
+      if (x >= 716 && x <= 810 && y >= 316 && y <= 374) {
+        openTab('audio'); showToast('🎵 Gestor de música y alarmas'); return;
       }
-      // Ventana
-      if (x >= 290 && x <= 610 && y >= 56 && y <= 271) {
-        openTab('decor');
-        showToast('🪟 Elige el paisaje de tu ventana');
+      if (x >= 310 && x <= 650 && y >= 58 && y <= 282) {
+        openTab('decor'); showToast('🪟 Elige el paisaje de tu ventana');
       }
     });
 
-    // Init
-    initAudioDB().then(() => {
-      renderCustomTracksAndSelects();
-    });
+    initAudioDB().then(() => renderCustomTracksAndSelects());
     renderAllUI();
     drawRoom();
   </script>
 </body>
 </html>
+"""
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+print("OK", len(html_content))
