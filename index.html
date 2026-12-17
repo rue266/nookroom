@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -90,7 +90,6 @@ html_content = """<!DOCTYPE html>
       border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
     }
 
-    /* Scene Card: mantiene proporción exacta sin aplastarse */
     .scene-wrap { position: relative; background: #e6d7c3; }
     #roomCanvas {
       width: 100%;
@@ -126,7 +125,6 @@ html_content = """<!DOCTYPE html>
 
     .side-stack { display: flex; flex-direction: column; gap: 18px; }
 
-    /* Timer Card */
     .timer-card { padding: 20px; text-align: center; }
 
     .active-task-banner {
@@ -194,7 +192,6 @@ html_content = """<!DOCTYPE html>
     }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 
-    /* Tabs */
     .tabs-header {
       display: flex; border-bottom: 1px solid var(--border); background: var(--bg-soft); overflow-x: auto;
     }
@@ -208,7 +205,6 @@ html_content = """<!DOCTYPE html>
     .tab-body { padding: 16px; display: none; max-height: 460px; overflow-y: auto; }
     .tab-body.active { display: block; }
 
-    /* Smart To-Do Planner */
     .todo-form {
       display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;
       background: var(--bg-soft); padding: 10px; border-radius: 12px; border: 1px solid var(--border);
@@ -251,7 +247,6 @@ html_content = """<!DOCTYPE html>
     }
     .todo-del:hover { color: var(--danger); }
 
-    /* Audio */
     .audio-group { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
     .audio-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .audio-group h3 { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
@@ -270,14 +265,12 @@ html_content = """<!DOCTYPE html>
     }
     .track-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 
-    /* Ambient */
     .ambient-row {
       display: grid; grid-template-columns: 120px 1fr 38px;
       align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px;
     }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
-    /* Unlockables */
     .section-subtitle {
       font-size: 12px; font-weight: 700; color: var(--text-muted);
       text-transform: uppercase; letter-spacing: 0.04em; margin: 12px 0 8px;
@@ -294,7 +287,6 @@ html_content = """<!DOCTYPE html>
     .unlock-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
     .unlock-meta { font-size: 11px; color: var(--text-muted); }
 
-    /* Stats */
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .stat-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
     .stat-num { font-size: 24px; font-weight: 800; color: var(--accent); }
@@ -303,7 +295,6 @@ html_content = """<!DOCTYPE html>
     .progress-bar-fill { background: linear-gradient(90deg, var(--accent), #8fb39c); height: 100%; width: 0%; transition: width 0.4s ease; }
     .muted { color: var(--text-muted); font-size: 12px; }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(42, 33, 26, 0.45); backdrop-filter: blur(4px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
@@ -341,7 +332,7 @@ html_content = """<!DOCTYPE html>
       <canvas id="roomCanvas" width="960" height="600"></canvas>
       <div id="sceneToast" class="scene-toast"></div>
       <div class="scene-toolbar">
-        <span>Haz clic en la taza, el portátil, el cuaderno, el tocadiscos o la ventana</span>
+        <span>Haz clic en la pecera, la taza, el portátil, el cuaderno, el tocadiscos o la ventana</span>
         <div class="scene-quick-btns">
           <button class="chip-btn" onclick="openTab('decor')">✨ Decorar</button>
           <button class="chip-btn" onclick="openTab('audio')">🎵 Música</button>
@@ -415,7 +406,7 @@ html_content = """<!DOCTYPE html>
           <div class="unlock-grid" id="landscapeGrid"></div>
           <div class="section-subtitle">Iluminación y ambiente</div>
           <div class="unlock-grid" id="lightingGrid"></div>
-          <div class="section-subtitle">Decoración de la habitación</div>
+          <div class="section-subtitle">Decoración y baldas de la habitación</div>
           <div class="unlock-grid" id="decorGrid"></div>
         </div>
 
@@ -450,7 +441,7 @@ html_content = """<!DOCTYPE html>
 
         <!-- TAB: Sonidos ambientales -->
         <div class="tab-body" id="tab-ambient">
-          <div class="muted" style="margin-bottom: 12px;">Combina sonidos generados en tiempo real. La chimenea incluye chasquidos reales de leña.</div>
+          <div class="muted" style="margin-bottom: 12px;">Combina sonidos generados en tiempo real. La chimenea incluye chasquidos de leña.</div>
           <div class="ambient-row">
             <span>🌧 Lluvia suave</span>
             <input type="range" min="0" max="100" value="0" id="ambRain" oninput="setAmbientVolume('rain', this.value)" />
@@ -529,10 +520,12 @@ html_content = """<!DOCTYPE html>
       { id: 'clock', name: 'Reloj de arena', icon: '⏳', req: 7 },
       { id: 'poster1', name: 'Lámina botánica', icon: '🖼️', req: 9 },
       { id: 'fern', name: 'Helecho frondoso', icon: '🌿', req: 10 },
+      { id: 'shelf_left_extra', name: 'Balda extra izquierda', icon: '🪵', req: 11 },
       { id: 'globe', name: 'Globo terráqueo', icon: '🌍', req: 13 },
-      { id: 'cat', name: 'Gatito dormido', icon: '🐱', req: 16 },
+      { id: 'dog', name: 'Labrador negro', icon: '🐕‍🦺', req: 16 },
       { id: 'garland', name: 'Guirnalda de luces', icon: '✨', req: 18 },
       { id: 'monstera', name: 'Monstera', icon: '🍃', req: 22 },
+      { id: 'shelf_right_extra', name: 'Balda extra derecha', icon: '🪵', req: 24 },
       { id: 'camera', name: 'Cámara vintage', icon: '📷', req: 27 },
       { id: 'poster2', name: 'Póster luna', icon: '🌙', req: 30 },
       { id: 'rug', name: 'Alfombra tejida', icon: '🧶', req: 32 },
@@ -547,7 +540,7 @@ html_content = """<!DOCTYPE html>
       ...DECOR_ITEMS.map(x => ({ ...x, type: 'decoración' })),
     ].sort((a, b) => a.req - b.req);
 
-    // 2. COMPOSICIONES DE PIANO LARGAS (acordes + melodía, ~9-11s por vuelta)
+    // 2. COMPOSICIONES DE PIANO LARGAS (acordes + melodía)
     const PIANO_MELODIES = [
       {
         id: 'piano_dawn',
@@ -652,7 +645,7 @@ html_content = """<!DOCTYPE html>
     const BREAK_MESSAGES = ['¡Bien hecho! Estira y respira.', 'Toca descansar la vista un poco.', 'Hidrátate y recarga energía.', 'Buen trabajo, disfruta tu pausa.'];
 
     // 3. ESTADO
-    const STORAGE_KEY = 'nookroom_state_v2';
+    const STORAGE_KEY = 'nookroom_state_v3';
     const defaultState = {
       blocks: 0,
       minutes: 0,
@@ -677,9 +670,13 @@ html_content = """<!DOCTYPE html>
     let state = loadState();
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nookroom_state_v1');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nookroom_state_v2') || localStorage.getItem('nookroom_state_v1');
         if (!raw) return { ...defaultState };
-        return { ...defaultState, ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.decor)) {
+          parsed.decor = parsed.decor.map(id => id === 'cat' ? 'dog' : id);
+        }
+        return { ...defaultState, ...parsed };
       } catch {
         return { ...defaultState };
       }
@@ -783,7 +780,7 @@ html_content = """<!DOCTYPE html>
       `).join('');
     }
 
-    // 5. MOTOR DE AUDIO (Piano polifónico + MP3 + Ambiente con chimenea real)
+    // 5. MOTOR DE AUDIO
     let audioCtx = null, activeAudioEl = null, alarmLoopTimer = null, vinylSpinning = false;
     function getAudioCtx() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -886,7 +883,7 @@ html_content = """<!DOCTYPE html>
       saveState();
     }
 
-    // AMBIENTE: Chimenea con chasquidos reales + ruido marrón distinto
+    // AMBIENTE
     const ambientNodes = { rain: null, fire: null, brown: null, wind: null };
     const ambientVols = { rain: 0, fire: 0, brown: 0, wind: 0 };
 
@@ -903,7 +900,6 @@ html_content = """<!DOCTYPE html>
           lastOut = data[i];
           data[i] *= 3.2;
         } else if (type === 'fire') {
-          // Base cálida suave + chasquidos cortos aleatorios de leña
           const rumble = (lastOut + 0.04 * white) / 1.04;
           lastOut = rumble;
           let crackle = 0;
@@ -1082,7 +1078,7 @@ html_content = """<!DOCTYPE html>
       document.getElementById('startPauseBtn').textContent = running ? '⏸ Pausar' : '▶ Iniciar';
     }
 
-    // 7. PLANIFICADOR POR RANGO HORARIO + CÁLCULO DE BLOQUES
+    // 7. PLANIFICADOR POR RANGO HORARIO
     function diffMinutes(startStr, endStr) {
       if (!startStr || !endStr) return 0;
       const [h1, m1] = startStr.split(':').map(Number);
@@ -1262,7 +1258,7 @@ html_content = """<!DOCTYPE html>
       return str.replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
     }
 
-    // 9. ESCENA VECTORIAL CON PROPORCIONES REALES (960x600)
+    // 9. ESCENA VECTORIAL (960x600)
     const canvas = document.getElementById('roomCanvas');
     const ctx = canvas.getContext('2d');
     let t = 0;
@@ -1369,8 +1365,8 @@ html_content = """<!DOCTYPE html>
       for (let fy = 458; fy < H; fy += 34) ctx.fillRect(0, fy, W, 2);
 
       if (d('rug')) {
-        ctx.fillStyle = '#d9b59c'; roundRect(150, 488, 660, 82, 26); ctx.fill();
-        ctx.strokeStyle = '#fff5ea'; ctx.lineWidth = 3; roundRect(166, 498, 628, 62, 18); ctx.stroke();
+        ctx.fillStyle = '#d9b59c'; roundRect(150, 492, 660, 78, 26); ctx.fill();
+        ctx.strokeStyle = '#fff5ea'; ctx.lineWidth = 3; roundRect(166, 502, 628, 58, 18); ctx.stroke();
       }
 
       drawWindowLandscape(310, 58, 340, 224);
@@ -1386,15 +1382,15 @@ html_content = """<!DOCTYPE html>
       }
 
       if (d('poster1')) {
-        ctx.fillStyle = '#fffaf3'; roundRect(96, 80, 96, 122, 8); ctx.fill();
-        ctx.fillStyle = '#6b8e78'; ctx.beginPath(); ctx.ellipse(144, 140, 22, 34, -0.25, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fffaf3'; roundRect(96, 68, 96, 118, 8); ctx.fill();
+        ctx.fillStyle = '#6b8e78'; ctx.beginPath(); ctx.ellipse(144, 126, 22, 32, -0.25, 0, Math.PI * 2); ctx.fill();
       }
       if (d('poster2')) {
-        ctx.fillStyle = '#2d3748'; roundRect(764, 76, 100, 126, 8); ctx.fill();
-        ctx.fillStyle = '#f6e05e'; ctx.beginPath(); ctx.arc(814, 132, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#2d3748'; roundRect(764, 68, 100, 118, 8); ctx.fill();
+        ctx.fillStyle = '#f6e05e'; ctx.beginPath(); ctx.arc(814, 124, 22, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Estanterías
+      // Estanterías principales
       ctx.fillStyle = '#8d6447'; roundRect(64, 250, 195, 16, 6); ctx.fill();
       if (d('books')) ['#c97f5d', '#6b8e78', '#5e7e99', '#d8a45e'].forEach((c, i) => {
         ctx.fillStyle = c; roundRect(82 + i * 19, 200 - (i % 2) * 8, 15, 50 + (i % 2) * 8, 3); ctx.fill();
@@ -1426,83 +1422,173 @@ html_content = """<!DOCTYPE html>
         ctx.beginPath(); ctx.moveTo(862, 242); ctx.quadraticCurveTo(876, 294, 866, 330); ctx.stroke();
       }
 
-      // Escritorio principal
-      ctx.fillStyle = '#c89e76'; roundRect(130, 368, 700, 30, 10); ctx.fill();
-      ctx.fillStyle = '#a37953'; ctx.fillRect(168, 398, 26, 128); ctx.fillRect(766, 398, 26, 128);
+      // Baldas adicionales desbloqueables sobre el escritorio
+      if (d('shelf_left_extra')) {
+        ctx.fillStyle = '#9c7252'; roundRect(64, 306, 150, 12, 5); ctx.fill();
+        if (d('clock')) {
+          ctx.fillStyle = '#d4b499'; roundRect(86, 276, 18, 30, 5); ctx.fill();
+        }
+        if (d('sprout')) {
+          ctx.fillStyle = '#c97f5d'; roundRect(126, 280, 24, 26, 5); ctx.fill();
+          ctx.fillStyle = '#6b8e78'; ctx.beginPath(); ctx.arc(138, 272, 8, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      if (d('shelf_right_extra')) {
+        ctx.fillStyle = '#9c7252'; roundRect(710, 306, 165, 12, 5); ctx.fill();
+        if (d('terrarium')) {
+          ctx.fillStyle = 'rgba(209, 250, 229, 0.7)'; ctx.beginPath(); ctx.arc(746, 286, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#4f7c5b'; ctx.beginPath(); ctx.arc(746, 294, 9, 0, Math.PI * 2); ctx.fill();
+        }
+        if (d('trophy')) {
+          ctx.fillStyle = '#eab308'; roundRect(810, 278, 22, 20, 4); ctx.fill(); ctx.fillRect(817, 298, 8, 8);
+        }
+      }
 
-      // Lámpara
-      ctx.fillStyle = '#3d5245'; ctx.beginPath(); ctx.ellipse(205, 366, 30, 8, 0, 0, Math.PI * 2); ctx.fill();
+      // Escritorio principal (ligeramente a la izquierda para dejar sitio al mueblecito del tocadiscos)
+      ctx.fillStyle = '#c89e76'; roundRect(110, 368, 620, 30, 10); ctx.fill();
+      ctx.fillStyle = '#a37953'; ctx.fillRect(142, 398, 24, 128); ctx.fillRect(676, 398, 24, 128);
+
+      // Lámpara articulada (esquina izquierda)
+      ctx.fillStyle = '#3d5245'; ctx.beginPath(); ctx.ellipse(158, 366, 28, 7, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#3d5245'; ctx.lineWidth = 6;
-      ctx.beginPath(); ctx.moveTo(205, 362); ctx.lineTo(186, 302); ctx.lineTo(224, 266); ctx.stroke();
-      ctx.fillStyle = '#567562'; ctx.beginPath(); ctx.moveTo(206, 274); ctx.lineTo(250, 254); ctx.lineTo(238, 294); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(158, 362); ctx.lineTo(138, 300); ctx.lineTo(176, 266); ctx.stroke();
+      ctx.fillStyle = '#567562'; ctx.beginPath(); ctx.moveTo(158, 274); ctx.lineTo(202, 254); ctx.lineTo(190, 294); ctx.closePath(); ctx.fill();
 
-      // Taza
+      // Pecera redonda con pez betta morado (a la izquierda, junto al café)
+      const bowlX = 224, bowlY = 338;
+      ctx.fillStyle = '#6b4c3b'; roundRect(bowlX - 22, bowlY + 26, 44, 6, 3); ctx.fill();
+      ctx.fillStyle = 'rgba(219, 234, 254, 0.55)'; ctx.beginPath(); ctx.arc(bowlX, bowlY, 30, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.beginPath(); ctx.arc(bowlX, bowlY, 27, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.45)'; ctx.fillRect(bowlX - 30, bowlY - 8, 60, 40);
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(bowlX - 30, bowlY + 18, 60, 15);
+      ctx.fillStyle = '#4f7c5b'; ctx.beginPath(); ctx.ellipse(bowlX - 12, bowlY + 12, 4, 10, -0.3, 0, Math.PI * 2); ctx.fill();
+      // Pez betta morado nadando
+      const fx = bowlX + Math.sin(t * 0.03) * 8;
+      const fy = bowlY + 4 + Math.cos(t * 0.04) * 3;
+      const dir = Math.cos(t * 0.03) >= 0 ? 1 : -1;
+      const tailWag = Math.sin(t * 0.14) * 4;
+      ctx.save();
+      ctx.translate(fx, fy); ctx.scale(dir, 1);
+      ctx.fillStyle = 'rgba(168, 85, 247, 0.88)';
+      ctx.beginPath(); ctx.moveTo(-4, 0);
+      ctx.quadraticCurveTo(-18, -12 + tailWag, -22, -4 + tailWag);
+      ctx.quadraticCurveTo(-16, 0, -22, 7 + tailWag);
+      ctx.quadraticCurveTo(-14, 12 + tailWag, -4, 3);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(126, 34, 206, 0.9)';
+      ctx.beginPath(); ctx.ellipse(-2, -5, 6, 3, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-1, 5, 5, 2.5, 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#7e22ce'; ctx.beginPath(); ctx.ellipse(0, 0, 8, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(5, -1, 1.1, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      // Burbujas
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      ctx.beginPath(); ctx.arc(bowlX + 10, bowlY + 12 - ((t * 0.4) % 24), 2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(bowlX + 15, bowlY + 16 - (((t + 12) * 0.35) % 24), 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(bowlX, bowlY, 30, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(bowlX, bowlY, 24, -2.4, -1.7); ctx.stroke();
+
+      // Taza caliente (al lado de la pecera)
       const drinkCols = ['#6f4e37', '#7fa67a', '#523426', '#d8a45e'];
-      ctx.fillStyle = '#fffaf3'; roundRect(268, 330, 42, 38, 9); ctx.fill();
-      ctx.fillStyle = drinkCols[state.drinkIndex % 4]; ctx.beginPath(); ctx.ellipse(289, 332, 18, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fffaf3'; roundRect(274, 330, 40, 38, 9); ctx.fill();
+      ctx.fillStyle = drinkCols[state.drinkIndex % 4]; ctx.beginPath(); ctx.ellipse(294, 332, 17, 5, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 2;
       for (let i = 0; i < 2; i++) {
-        ctx.beginPath(); ctx.moveTo(282 + i * 14, 322);
-        ctx.quadraticCurveTo(282 + i * 14 + Math.sin(t * 0.06 + i) * 5, 306, 282 + i * 14, 294); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(286 + i * 14, 322);
+        ctx.quadraticCurveTo(286 + i * 14 + Math.sin(t * 0.06 + i) * 5, 306, 286 + i * 14, 294); ctx.stroke();
       }
 
-      // Portátil con proporción 16:10 real (no aplastado)
-      ctx.fillStyle = '#475569'; roundRect(364, 248, 192, 118, 12); ctx.fill();
+      // Portátil central (16:10 real)
+      ctx.fillStyle = '#475569'; roundRect(344, 248, 192, 118, 12); ctx.fill();
       const screenCols = ['#f8fafc', '#1e293b', '#ecfdf5'];
-      ctx.fillStyle = screenCols[state.laptopMode % 3]; roundRect(374, 258, 172, 98, 7); ctx.fill();
+      ctx.fillStyle = screenCols[state.laptopMode % 3]; roundRect(354, 258, 172, 98, 7); ctx.fill();
       if (state.laptopMode % 3 === 0) {
         ctx.fillStyle = '#94a3b8';
-        ctx.fillRect(390, 278, 126, 7); ctx.fillRect(390, 294, 92, 7); ctx.fillRect(390, 310, 112, 7); ctx.fillRect(390, 326, 74, 7);
+        ctx.fillRect(370, 278, 126, 7); ctx.fillRect(370, 294, 92, 7); ctx.fillRect(370, 310, 112, 7); ctx.fillRect(370, 326, 74, 7);
       } else if (state.laptopMode % 3 === 1) {
         ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(394, 322, 22, 22); ctx.fillRect(428, 302, 22, 42); ctx.fillRect(462, 280, 22, 64);
+        ctx.fillRect(374, 322, 22, 22); ctx.fillRect(408, 302, 22, 42); ctx.fillRect(442, 280, 22, 64);
       } else {
-        ctx.fillStyle = '#6b8e78'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('Focus Mode', 414, 312);
+        ctx.fillStyle = '#6b8e78'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('Focus Mode', 394, 312);
       }
-      ctx.fillStyle = '#cbd5e1'; roundRect(346, 362, 228, 12, 6); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; roundRect(326, 362, 228, 12, 6); ctx.fill();
 
-      // Cuaderno abierto y bien visible
-      ctx.fillStyle = '#fffaf3'; roundRect(594, 336, 108, 32, 6); ctx.fill();
-      ctx.strokeStyle = '#c89e76'; ctx.lineWidth = 2; roundRect(594, 336, 108, 32, 6); ctx.stroke();
-      ctx.fillStyle = '#6b8e78'; ctx.fillRect(646, 336, 4, 32);
+      // Cuaderno abierto
+      ctx.fillStyle = '#fffaf3'; roundRect(574, 336, 108, 32, 6); ctx.fill();
+      ctx.strokeStyle = '#c89e76'; ctx.lineWidth = 2; roundRect(574, 336, 108, 32, 6); ctx.stroke();
+      ctx.fillStyle = '#6b8e78'; ctx.fillRect(626, 336, 4, 32);
       ctx.fillStyle = '#a89a8c';
-      ctx.fillRect(606, 346, 32, 3); ctx.fillRect(606, 354, 26, 3);
-      ctx.fillRect(658, 346, 32, 3); ctx.fillRect(658, 354, 22, 3);
+      ctx.fillRect(586, 346, 32, 3); ctx.fillRect(586, 354, 26, 3);
+      ctx.fillRect(638, 346, 32, 3); ctx.fillRect(638, 354, 22, 3);
 
-      // Tocadiscos vintage
-      ctx.fillStyle = '#7c5136'; roundRect(720, 324, 84, 44, 8); ctx.fill();
-      ctx.save(); ctx.translate(762, 332);
+      // Brote o vela en el escritorio si no están en balda
+      if (d('candle')) {
+        ctx.fillStyle = '#f8e9d2'; roundRect(548, 334, 18, 34, 4); ctx.fill();
+        ctx.fillStyle = '#f6ad55'; ctx.beginPath(); ctx.ellipse(557, 325, 4, 7, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      if (d('sprout') && !d('shelf_left_extra')) {
+        ctx.fillStyle = '#c97f5d'; roundRect(692, 342, 24, 26, 5); ctx.fill();
+        ctx.fillStyle = '#6b8e78'; ctx.beginPath(); ctx.arc(704, 334, 8, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Mueblecito auxiliar para el tocadiscos (a la derecha del escritorio)
+      const cabX = 766, cabY = 406;
+      ctx.fillStyle = '#9c6e4b'; roundRect(cabX, cabY, 134, 120, 10); ctx.fill();
+      ctx.fillStyle = '#7a5234'; roundRect(cabX - 6, cabY - 10, 146, 14, 6); ctx.fill();
+      // Hueco de vinilos
+      ctx.fillStyle = '#5c3c24'; roundRect(cabX + 12, cabY + 20, 110, 82, 6); ctx.fill();
+      const vinylCols = ['#c97f5d', '#6b8e78', '#475569', '#d8a45e', '#7e22ce', '#94a3b8'];
+      vinylCols.forEach((vc, idx) => {
+        ctx.fillStyle = vc;
+        ctx.fillRect(cabX + 20 + idx * 14, cabY + 28, 9, 68);
+      });
+
+      // Tocadiscos vintage encima del mueblecito
+      ctx.fillStyle = '#6b4228'; roundRect(792, 356, 92, 42, 8); ctx.fill();
+      ctx.save(); ctx.translate(838, 364);
       if (vinylSpinning) ctx.rotate(t * 0.08);
-      ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.ellipse(0, 0, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#c97f5d'; ctx.beginPath(); ctx.ellipse(0, 0, 9, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.ellipse(0, 0, 30, 8.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#c97f5d'; ctx.beginPath(); ctx.ellipse(0, 0, 9.5, 3, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
-      // Decoración extra
-      if (d('sprout')) {
-        ctx.fillStyle = '#c97f5d'; roundRect(236, 342, 24, 26, 5); ctx.fill();
-        ctx.fillStyle = '#6b8e78'; ctx.beginPath(); ctx.arc(248, 334, 8, 0, Math.PI * 2); ctx.fill();
+      // Labrador negro dormido en su cojín (sustituye al gato)
+      if (d('dog')) {
+        // Cojín
+        ctx.fillStyle = '#b99374'; ctx.beginPath(); ctx.ellipse(230, 520, 62, 22, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#d9b59c'; ctx.beginPath(); ctx.ellipse(230, 516, 52, 16, 0, 0, Math.PI * 2); ctx.fill();
+        // Cuerpo labrador negro
+        ctx.fillStyle = '#1e2024'; ctx.beginPath(); ctx.ellipse(226, 504, 38, 19, 0, 0, Math.PI * 2); ctx.fill();
+        // Patitas
+        ctx.fillStyle = '#141619'; ctx.beginPath(); ctx.ellipse(258, 514, 14, 6, 0.1, 0, Math.PI * 2); ctx.fill();
+        // Cola
+        ctx.strokeStyle = '#1e2024'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(190, 506); ctx.quadraticCurveTo(170, 500 + Math.sin(t * 0.05) * 4, 166, 514); ctx.stroke();
+        // Cabeza
+        ctx.fillStyle = '#1e2024'; ctx.beginPath(); ctx.ellipse(262, 492, 18, 15, 0.15, 0, Math.PI * 2); ctx.fill();
+        // Hocico
+        ctx.fillStyle = '#2b2e33'; ctx.beginPath(); ctx.ellipse(278, 497, 10, 7, 0.1, 0, Math.PI * 2); ctx.fill();
+        // Nariz
+        ctx.fillStyle = '#090a0c'; ctx.beginPath(); ctx.arc(285, 495, 3, 0, Math.PI * 2); ctx.fill();
+        // Oreja caída típica de labrador
+        ctx.fillStyle = '#141619'; ctx.beginPath(); ctx.ellipse(254, 498, 7, 12, 0.35, 0, Math.PI * 2); ctx.fill();
+        // Ojo cerradito dormido
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(268, 490, 3, 0.2, Math.PI - 0.2); ctx.stroke();
       }
-      if (d('candle')) {
-        ctx.fillStyle = '#f8e9d2'; roundRect(566, 334, 18, 34, 4); ctx.fill();
-        ctx.fillStyle = '#f6ad55'; ctx.beginPath(); ctx.ellipse(575, 325, 4, 7, 0, 0, Math.PI * 2); ctx.fill();
-      }
-      if (d('cat')) {
-        ctx.fillStyle = '#e6ccb2'; ctx.beginPath(); ctx.ellipse(106, 488, 44, 17, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#d48c5a'; ctx.beginPath(); ctx.ellipse(106, 474, 28, 16, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(126, 466, 13, 0, Math.PI * 2); ctx.fill();
-      }
+
       if (d('monstera')) {
-        ctx.fillStyle = '#c97f5d'; roundRect(822, 434, 52, 62, 10); ctx.fill();
+        ctx.fillStyle = '#c97f5d'; roundRect(52, 444, 52, 62, 10); ctx.fill();
         ctx.fillStyle = '#4c7c5c';
-        ctx.beginPath(); ctx.ellipse(840, 398, 24, 32, -0.35, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(864, 408, 22, 28, 0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(70, 408, 24, 32, -0.35, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(94, 418, 22, 28, 0.3, 0, Math.PI * 2); ctx.fill();
       }
       if (d('bonsai')) {
-        ctx.fillStyle = '#6b4c3b'; roundRect(52, 418, 48, 22, 5); ctx.fill();
-        ctx.fillStyle = '#f4b6c2'; ctx.beginPath(); ctx.arc(76, 388, 28, 0, Math.PI * 2); ctx.fill();
-      }
-      if (d('trophy')) {
-        ctx.fillStyle = '#eab308'; roundRect(666, 232, 20, 18, 4); ctx.fill(); ctx.fillRect(672, 250, 8, 8);
+        ctx.fillStyle = '#6b4c3b'; roundRect(888, 376, 48, 22, 5); ctx.fill();
+        ctx.fillStyle = '#f4b6c2'; ctx.beginPath(); ctx.arc(912, 346, 28, 0, Math.PI * 2); ctx.fill();
       }
 
       requestAnimationFrame(drawRoom);
@@ -1513,21 +1599,30 @@ html_content = """<!DOCTYPE html>
       const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
       const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
 
-      if (x >= 262 && x <= 318 && y >= 320 && y <= 372) {
+      // Pecera pez betta
+      if (x >= 190 && x <= 258 && y >= 305 && y <= 372) {
+        showToast('🐠 Tu pez betta morado te saluda'); return;
+      }
+      // Taza
+      if (x >= 268 && x <= 320 && y >= 320 && y <= 372) {
         state.drinkIndex = (state.drinkIndex + 1) % 4;
         const names = ['Café calentito ☕', 'Té matcha 🍵', 'Chocolate caliente 🍫', 'Infusión relajante 🫖'];
         saveState(); showToast(names[state.drinkIndex]); return;
       }
-      if (x >= 355 && x <= 565 && y >= 244 && y <= 372) {
+      // Portátil
+      if (x >= 335 && x <= 545 && y >= 244 && y <= 372) {
         state.laptopMode = (state.laptopMode + 1) % 3; saveState(); showToast('💻 Pantalla cambiada'); return;
       }
-      if (x >= 590 && x <= 708 && y >= 328 && y <= 372) {
+      // Cuaderno
+      if (x >= 570 && x <= 688 && y >= 328 && y <= 372) {
         const tip = STUDY_TIPS[state.tipIndex % STUDY_TIPS.length]; state.tipIndex++;
         saveState(); showToast('💡 ' + tip); return;
       }
-      if (x >= 716 && x <= 810 && y >= 316 && y <= 374) {
+      // Tocadiscos
+      if (x >= 780 && x <= 895 && y >= 345 && y <= 410) {
         openTab('audio'); showToast('🎵 Gestor de música y alarmas'); return;
       }
+      // Ventana
       if (x >= 310 && x <= 650 && y >= 58 && y <= 282) {
         openTab('decor'); showToast('🪟 Elige el paisaje de tu ventana');
       }
@@ -1539,7 +1634,3 @@ html_content = """<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-print("OK", len(html_content))
